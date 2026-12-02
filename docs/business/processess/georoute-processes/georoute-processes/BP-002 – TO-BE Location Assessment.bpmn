@@ -1,0 +1,948 @@
+<?xml version="1.0"?>
+<definitions xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="_2026120201374" targetNamespace="http://www.bizagi.com/definitions/_2026120201374" xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL">
+  <process id="Id_8d951c03-4b43-448e-af5c-bbd46b39c21d" name="Main Process">
+    <documentation />
+  </process>
+  <process id="Id_8e429489-5710-4366-b44e-12f5864e88e2" name="Service Facility Operator">
+    <documentation />
+    <laneSet id="Id_0fc5ac8d-915a-4a0d-aceb-a904a39c050b">
+      <lane id="Id_99d2ba44-aced-4765-ac24-f7343e8a3f48" name="Expansion Manager">
+        <documentation />
+        <childLaneSet id="Id_9e50b478-72af-4d69-8e39-2fcda28984a0" />
+      </lane>
+      <lane id="Id_98fc2b36-6413-414b-b001-d03016025489" name="GeoRoute Intelligence">
+        <documentation />
+        <childLaneSet id="Id_8f70c88d-c1c3-467d-9923-5ad8d0c5864f" />
+      </lane>
+      <lane id="Id_69aabfde-af9b-4072-9e2e-faf1979e309e" name="Business Owner">
+        <childLaneSet id="Id_b405729c-129d-4820-8578-6e5072011a81" />
+      </lane>
+    </laneSet>
+    <startEvent id="Id_faa04aef-3246-420e-94eb-c32a98b35be8" name="Expansion need identified">
+      <documentation />
+      <extensionElements>
+        <bizagi:BizagiExtensions xmlns:bizagi="http://www.bizagi.com/bpmn20">
+          <bizagi:BizagiProperties>
+            <bizagi:BizagiProperty name="bgColor" value="#E6FF97" />
+            <bizagi:BizagiProperty name="borderColor" value="#62A716" />
+            <bizagi:BizagiProperty name="textColor" value="Black" />
+            <bizagi:BizagiProperty name="textBackgroundColor" value="Transparent" />
+            <bizagi:BizagiProperty name="textDirection" value="" />
+            <bizagi:BizagiProperty name="runtimeProperties" value="{}" />
+          </bizagi:BizagiProperties>
+        </bizagi:BizagiExtensions>
+      </extensionElements>
+      <outgoing>Id_d7627d75-76fe-4261-b523-a530ee831aa3</outgoing>
+    </startEvent>
+    <task id="Id_1275d750-007e-4d49-beed-6641e141d6b8" name="TB-02:&#xA;Select candidate locations">
+      <documentation>&lt;p style="text-align:left;text-indent:0pt;margin:0pt 0pt 0pt 0pt;"&gt;&lt;a name="_dx_frag_StartFragment"&gt;&lt;/a&gt;&lt;span style="color:#000000;background-color:transparent;font-family:'Times New Roman';font-size:12pt;font-weight:normal;font-style:normal;"&gt;&amp;nbsp;&lt;/span&gt;&lt;/p&gt;</documentation>
+      <extensionElements>
+        <bizagi:BizagiExtensions xmlns:bizagi="http://www.bizagi.com/bpmn20">
+          <bizagi:BizagiProperties>
+            <bizagi:BizagiProperty name="bgColor" value="#ECEFFF" />
+            <bizagi:BizagiProperty name="borderColor" value="#03689A" />
+            <bizagi:BizagiProperty name="textColor" value="Black" />
+            <bizagi:BizagiProperty name="textBackgroundColor" value="Transparent" />
+            <bizagi:BizagiProperty name="textDirection" value="" />
+          </bizagi:BizagiProperties>
+        </bizagi:BizagiExtensions>
+      </extensionElements>
+      <incoming>Id_d7627d75-76fe-4261-b523-a530ee831aa3</incoming>
+      <incoming>Id_e6db499c-2456-4eaf-bb7f-b91ad47993c1</incoming>
+      <outgoing>Id_ef0224f5-e5da-43bd-83bd-8ad3bc223e07</outgoing>
+    </task>
+    <task id="Id_547f25e6-b8f0-4a66-8a85-156ed44e24c0" name="TB-03:&#xA;Configure assessment criteria">
+      <documentation />
+      <extensionElements>
+        <bizagi:BizagiExtensions xmlns:bizagi="http://www.bizagi.com/bpmn20">
+          <bizagi:BizagiProperties>
+            <bizagi:BizagiProperty name="bgColor" value="#ECEFFF" />
+            <bizagi:BizagiProperty name="borderColor" value="#03689A" />
+            <bizagi:BizagiProperty name="textColor" value="Black" />
+            <bizagi:BizagiProperty name="textBackgroundColor" value="Transparent" />
+            <bizagi:BizagiProperty name="textDirection" value="" />
+          </bizagi:BizagiProperties>
+        </bizagi:BizagiExtensions>
+      </extensionElements>
+      <incoming>Id_ef0224f5-e5da-43bd-83bd-8ad3bc223e07</incoming>
+      <outgoing>Id_272592ae-b399-4d82-bf43-af3e441bcba1</outgoing>
+    </task>
+    <sequenceFlow id="Id_ef0224f5-e5da-43bd-83bd-8ad3bc223e07" sourceRef="Id_1275d750-007e-4d49-beed-6641e141d6b8" targetRef="Id_547f25e6-b8f0-4a66-8a85-156ed44e24c0">
+      <extensionElements>
+        <bizagi:BizagiExtensions xmlns:bizagi="http://www.bizagi.com/bpmn20">
+          <bizagi:BizagiProperties>
+            <bizagi:BizagiProperty name="bgColor" value="White" />
+            <bizagi:BizagiProperty name="borderColor" value="Black" />
+            <bizagi:BizagiProperty name="textColor" value="Black" />
+            <bizagi:BizagiProperty name="textBackgroundColor" value="Transparent" />
+            <bizagi:BizagiProperty name="textDirection" value="" />
+          </bizagi:BizagiProperties>
+        </bizagi:BizagiExtensions>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="Id_d7627d75-76fe-4261-b523-a530ee831aa3" sourceRef="Id_faa04aef-3246-420e-94eb-c32a98b35be8" targetRef="Id_1275d750-007e-4d49-beed-6641e141d6b8">
+      <extensionElements>
+        <bizagi:BizagiExtensions xmlns:bizagi="http://www.bizagi.com/bpmn20">
+          <bizagi:BizagiProperties>
+            <bizagi:BizagiProperty name="bgColor" value="White" />
+            <bizagi:BizagiProperty name="borderColor" value="Black" />
+            <bizagi:BizagiProperty name="textColor" value="Black" />
+            <bizagi:BizagiProperty name="textBackgroundColor" value="Transparent" />
+            <bizagi:BizagiProperty name="textDirection" value="" />
+          </bizagi:BizagiProperties>
+        </bizagi:BizagiExtensions>
+      </extensionElements>
+    </sequenceFlow>
+    <task id="Id_756000c9-a458-4027-95ff-19ee7f327563" name="TB-11:&#xA;Review location recommendation">
+      <documentation />
+      <extensionElements>
+        <bizagi:BizagiExtensions xmlns:bizagi="http://www.bizagi.com/bpmn20">
+          <bizagi:BizagiProperties>
+            <bizagi:BizagiProperty name="bgColor" value="#ECEFFF" />
+            <bizagi:BizagiProperty name="borderColor" value="#03689A" />
+            <bizagi:BizagiProperty name="textColor" value="Black" />
+            <bizagi:BizagiProperty name="textBackgroundColor" value="Transparent" />
+            <bizagi:BizagiProperty name="textDirection" value="" />
+          </bizagi:BizagiProperties>
+        </bizagi:BizagiExtensions>
+      </extensionElements>
+      <incoming>Id_769b7e78-20d2-4e9e-b500-bd13d809957e</incoming>
+      <outgoing>Id_80cffe79-e0c4-43f5-a125-f4caa1d07600</outgoing>
+    </task>
+    <sequenceFlow id="Id_272592ae-b399-4d82-bf43-af3e441bcba1" sourceRef="Id_547f25e6-b8f0-4a66-8a85-156ed44e24c0" targetRef="Id_30754d5f-019a-40e5-b6c1-81b1b9cd67f3">
+      <extensionElements>
+        <bizagi:BizagiExtensions xmlns:bizagi="http://www.bizagi.com/bpmn20">
+          <bizagi:BizagiProperties>
+            <bizagi:BizagiProperty name="bgColor" value="White" />
+            <bizagi:BizagiProperty name="borderColor" value="Black" />
+            <bizagi:BizagiProperty name="textColor" value="Black" />
+            <bizagi:BizagiProperty name="textBackgroundColor" value="Transparent" />
+            <bizagi:BizagiProperty name="textDirection" value="" />
+          </bizagi:BizagiProperties>
+        </bizagi:BizagiExtensions>
+      </extensionElements>
+    </sequenceFlow>
+    <task id="Id_2a53d02f-5d62-44e0-af15-4f091769cc96" name="TB-16:&#xA;Request assessment revision">
+      <documentation />
+      <extensionElements>
+        <bizagi:BizagiExtensions xmlns:bizagi="http://www.bizagi.com/bpmn20">
+          <bizagi:BizagiProperties>
+            <bizagi:BizagiProperty name="bgColor" value="#ECEFFF" />
+            <bizagi:BizagiProperty name="borderColor" value="#03689A" />
+            <bizagi:BizagiProperty name="textColor" value="Black" />
+            <bizagi:BizagiProperty name="textBackgroundColor" value="Transparent" />
+            <bizagi:BizagiProperty name="textDirection" value="" />
+          </bizagi:BizagiProperties>
+        </bizagi:BizagiExtensions>
+      </extensionElements>
+      <incoming>Id_0aa3bee0-1907-4f92-a348-b5cc9ca0a41a</incoming>
+      <outgoing>Id_e6db499c-2456-4eaf-bb7f-b91ad47993c1</outgoing>
+    </task>
+    <task id="Id_54a7690b-66fc-4f24-bf71-f3889b8a6018" name="TB-13:&#xA;Select preferred location">
+      <documentation />
+      <extensionElements>
+        <bizagi:BizagiExtensions xmlns:bizagi="http://www.bizagi.com/bpmn20">
+          <bizagi:BizagiProperties>
+            <bizagi:BizagiProperty name="bgColor" value="#ECEFFF" />
+            <bizagi:BizagiProperty name="borderColor" value="#03689A" />
+            <bizagi:BizagiProperty name="textColor" value="Black" />
+            <bizagi:BizagiProperty name="textBackgroundColor" value="Transparent" />
+            <bizagi:BizagiProperty name="textDirection" value="" />
+          </bizagi:BizagiProperties>
+        </bizagi:BizagiExtensions>
+      </extensionElements>
+      <incoming>Id_3466b32b-dd1c-49f9-a696-cd5f3e26f5b8</incoming>
+      <outgoing>Id_66d2f5ce-6bea-4c9b-9db1-f9cc3460d096</outgoing>
+    </task>
+    <endEvent id="Id_5361ae95-d0af-4d64-b321-db27d72ef0b9" name="Location selected">
+      <documentation />
+      <extensionElements>
+        <bizagi:BizagiExtensions xmlns:bizagi="http://www.bizagi.com/bpmn20">
+          <bizagi:BizagiProperties>
+            <bizagi:BizagiProperty name="bgColor" value="#EEAAAA" />
+            <bizagi:BizagiProperty name="borderColor" value="#990000" />
+            <bizagi:BizagiProperty name="textColor" value="Black" />
+            <bizagi:BizagiProperty name="textBackgroundColor" value="Transparent" />
+            <bizagi:BizagiProperty name="textDirection" value="" />
+          </bizagi:BizagiProperties>
+        </bizagi:BizagiExtensions>
+      </extensionElements>
+      <incoming>Id_66d2f5ce-6bea-4c9b-9db1-f9cc3460d096</incoming>
+    </endEvent>
+    <sequenceFlow id="Id_66d2f5ce-6bea-4c9b-9db1-f9cc3460d096" sourceRef="Id_54a7690b-66fc-4f24-bf71-f3889b8a6018" targetRef="Id_5361ae95-d0af-4d64-b321-db27d72ef0b9">
+      <extensionElements>
+        <bizagi:BizagiExtensions xmlns:bizagi="http://www.bizagi.com/bpmn20">
+          <bizagi:BizagiProperties>
+            <bizagi:BizagiProperty name="bgColor" value="White" />
+            <bizagi:BizagiProperty name="borderColor" value="Black" />
+            <bizagi:BizagiProperty name="textColor" value="Black" />
+            <bizagi:BizagiProperty name="textBackgroundColor" value="Transparent" />
+            <bizagi:BizagiProperty name="textDirection" value="" />
+          </bizagi:BizagiProperties>
+        </bizagi:BizagiExtensions>
+      </extensionElements>
+    </sequenceFlow>
+    <exclusiveGateway id="Id_f264ec0d-45fb-4cbf-bdca-fdb2971e5522" name="Valid parameters and data?" gatewayDirection="Diverging">
+      <documentation />
+      <extensionElements>
+        <bizagi:BizagiExtensions xmlns:bizagi="http://www.bizagi.com/bpmn20">
+          <bizagi:BizagiProperties>
+            <bizagi:BizagiProperty name="bgColor" value="#FFFFCC" />
+            <bizagi:BizagiProperty name="borderColor" value="#A6A61D" />
+            <bizagi:BizagiProperty name="textColor" value="Black" />
+            <bizagi:BizagiProperty name="textBackgroundColor" value="Transparent" />
+            <bizagi:BizagiProperty name="textDirection" value="" />
+          </bizagi:BizagiProperties>
+        </bizagi:BizagiExtensions>
+      </extensionElements>
+      <incoming>Id_99c91b79-d7c4-4db5-b2f6-2674c1a63044</incoming>
+      <outgoing>Id_f0ab9375-6de1-4aa2-9d63-95847ea7da18</outgoing>
+      <outgoing>Id_ab2387c3-60c8-43d0-9ff0-b91a19f2e15d</outgoing>
+    </exclusiveGateway>
+    <sequenceFlow id="Id_ab2387c3-60c8-43d0-9ff0-b91a19f2e15d" name="Yes" sourceRef="Id_f264ec0d-45fb-4cbf-bdca-fdb2971e5522" targetRef="Id_54d5097a-5207-4b2e-af79-5308b7177d86">
+      <documentation />
+      <extensionElements>
+        <bizagi:BizagiExtensions xmlns:bizagi="http://www.bizagi.com/bpmn20">
+          <bizagi:BizagiProperties>
+            <bizagi:BizagiProperty name="bgColor" value="White" />
+            <bizagi:BizagiProperty name="borderColor" value="Black" />
+            <bizagi:BizagiProperty name="textColor" value="Black" />
+            <bizagi:BizagiProperty name="textBackgroundColor" value="Transparent" />
+            <bizagi:BizagiProperty name="textDirection" value="" />
+          </bizagi:BizagiProperties>
+        </bizagi:BizagiExtensions>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="Id_f0ab9375-6de1-4aa2-9d63-95847ea7da18" name="No" sourceRef="Id_f264ec0d-45fb-4cbf-bdca-fdb2971e5522" targetRef="Id_9fb15b81-4785-4002-9015-30e0e4a8615f">
+      <documentation />
+      <extensionElements>
+        <bizagi:BizagiExtensions xmlns:bizagi="http://www.bizagi.com/bpmn20">
+          <bizagi:BizagiProperties>
+            <bizagi:BizagiProperty name="bgColor" value="White" />
+            <bizagi:BizagiProperty name="borderColor" value="Black" />
+            <bizagi:BizagiProperty name="textColor" value="Black" />
+            <bizagi:BizagiProperty name="textBackgroundColor" value="Transparent" />
+            <bizagi:BizagiProperty name="textDirection" value="" />
+          </bizagi:BizagiProperties>
+        </bizagi:BizagiExtensions>
+      </extensionElements>
+    </sequenceFlow>
+    <serviceTask id="Id_9fb15b81-4785-4002-9015-30e0e4a8615f" name="TB-17: Present validation issues">
+      <documentation>&lt;p style="text-align:left;text-indent:0pt;margin:0pt 0pt 0pt 0pt;"&gt;&lt;a name="_dx_frag_StartFragment"&gt;&lt;/a&gt;&lt;span style="color:#000000;background-color:transparent;font-family:Calibri;font-size:11pt;font-weight:normal;font-style:normal;"&gt;DescriptionInform the user about invalid assessment parameters or unavailable required data and enable correction.InputValidation errors.OutputUser-readable validation messages.Business rulesRULE-004Related requirementsBR-001, BR-006&lt;/span&gt;&lt;a name="_dx_frag_EndFragment"&gt;&lt;/a&gt;&lt;/p&gt;</documentation>
+      <extensionElements>
+        <bizagi:BizagiExtensions xmlns:bizagi="http://www.bizagi.com/bpmn20">
+          <bizagi:BizagiProperties>
+            <bizagi:BizagiProperty name="bgColor" value="#ECEFFF" />
+            <bizagi:BizagiProperty name="borderColor" value="#03689A" />
+            <bizagi:BizagiProperty name="textColor" value="Black" />
+            <bizagi:BizagiProperty name="textBackgroundColor" value="Transparent" />
+            <bizagi:BizagiProperty name="textDirection" value="" />
+            <bizagi:BizagiProperty name="runtimeProperties" value="{&quot;cost&quot;:0,&quot;priority&quot;:0,&quot;isBot&quot;:false,&quot;asynchronousBehavior&quot;:{}}" />
+          </bizagi:BizagiProperties>
+        </bizagi:BizagiExtensions>
+      </extensionElements>
+      <incoming>Id_f0ab9375-6de1-4aa2-9d63-95847ea7da18</incoming>
+      <outgoing>Id_1c793923-7298-4066-bd81-83ab17c2ab83</outgoing>
+    </serviceTask>
+    <serviceTask id="Id_30754d5f-019a-40e5-b6c1-81b1b9cd67f3" name="TB-04:&#xA;Validate analysis parameters">
+      <documentation>&lt;p style="text-align:left;text-indent:0pt;margin:0pt 0pt 0pt 0pt;"&gt;&lt;a name="_dx_frag_StartFragment"&gt;&lt;/a&gt;&lt;span style="color:#000000;background-color:transparent;font-family:Calibri;font-size:11pt;font-weight:normal;font-style:normal;"&gt;DescriptionValidate candidate locations, analysis parameters and required dataset availability before executing the assessment.InputCandidate coordinates, travel time threshold, assessment criteria, weights.OutputValidation result and identified issues.Business rulesRULE-001, RULE-002, RULE-004Related requirementsBR-001, BR-006&lt;/span&gt;&lt;a name="_dx_frag_EndFragment"&gt;&lt;/a&gt;&lt;/p&gt;</documentation>
+      <extensionElements>
+        <bizagi:BizagiExtensions xmlns:bizagi="http://www.bizagi.com/bpmn20">
+          <bizagi:BizagiProperties>
+            <bizagi:BizagiProperty name="bgColor" value="#ECEFFF" />
+            <bizagi:BizagiProperty name="borderColor" value="#03689A" />
+            <bizagi:BizagiProperty name="textColor" value="Black" />
+            <bizagi:BizagiProperty name="textBackgroundColor" value="Transparent" />
+            <bizagi:BizagiProperty name="textDirection" value="" />
+            <bizagi:BizagiProperty name="runtimeProperties" value="{&quot;cost&quot;:0,&quot;priority&quot;:0,&quot;isBot&quot;:false,&quot;asynchronousBehavior&quot;:{}}" />
+          </bizagi:BizagiProperties>
+        </bizagi:BizagiExtensions>
+      </extensionElements>
+      <incoming>Id_272592ae-b399-4d82-bf43-af3e441bcba1</incoming>
+      <incoming>Id_c3b11619-0e94-4619-ac2d-be0fc9a64272</incoming>
+      <outgoing>Id_99c91b79-d7c4-4db5-b2f6-2674c1a63044</outgoing>
+    </serviceTask>
+    <sequenceFlow id="Id_99c91b79-d7c4-4db5-b2f6-2674c1a63044" sourceRef="Id_30754d5f-019a-40e5-b6c1-81b1b9cd67f3" targetRef="Id_f264ec0d-45fb-4cbf-bdca-fdb2971e5522">
+      <extensionElements>
+        <bizagi:BizagiExtensions xmlns:bizagi="http://www.bizagi.com/bpmn20">
+          <bizagi:BizagiProperties>
+            <bizagi:BizagiProperty name="bgColor" value="White" />
+            <bizagi:BizagiProperty name="borderColor" value="Black" />
+            <bizagi:BizagiProperty name="textColor" value="Black" />
+            <bizagi:BizagiProperty name="textBackgroundColor" value="Transparent" />
+            <bizagi:BizagiProperty name="textDirection" value="" />
+          </bizagi:BizagiProperties>
+        </bizagi:BizagiExtensions>
+      </extensionElements>
+    </sequenceFlow>
+    <serviceTask id="Id_54d5097a-5207-4b2e-af79-5308b7177d86" name="TB-06:&#xA;Calculate network accessibility">
+      <documentation>&lt;p style="text-align:left;text-indent:0pt;margin:0pt 0pt 0pt 0pt;"&gt;&lt;span style="color:#000000;background-color:transparent;font-family:Calibri;font-size:11pt;font-weight:normal;font-style:normal;"&gt;TB-06 &amp;mdash; Calculate network accessibility&lt;/span&gt;&lt;/p&gt;&lt;p style="text-align:left;text-indent:0pt;margin:0pt 0pt 0pt 0pt;"&gt;&lt;span style="color:#000000;background-color:transparent;font-family:Calibri;font-size:11pt;font-weight:normal;font-style:normal;"&gt;&amp;nbsp;&lt;/span&gt;&lt;/p&gt;&lt;p style="text-align:left;text-indent:0pt;margin:0pt 0pt 0pt 0pt;"&gt;&lt;span style="color:#000000;background-color:transparent;font-family:Calibri;font-size:11pt;font-weight:normal;font-style:normal;"&gt;Description: Calculate reachable road network elements and estimated travel times for each candidate location.&lt;/span&gt;&lt;/p&gt;&lt;p style="text-align:left;text-indent:0pt;margin:0pt 0pt 0pt 0pt;"&gt;&lt;span style="color:#000000;background-color:transparent;font-family:Calibri;font-size:11pt;font-weight:normal;font-style:normal;"&gt;&amp;nbsp;&lt;/span&gt;&lt;/p&gt;&lt;p style="text-align:left;text-indent:0pt;margin:0pt 0pt 0pt 0pt;"&gt;&lt;span style="color:#000000;background-color:transparent;font-family:Calibri;font-size:11pt;font-weight:normal;font-style:normal;"&gt;Input: Candidate coordinates, road network, travel time threshold.&lt;/span&gt;&lt;/p&gt;&lt;p style="text-align:left;text-indent:0pt;margin:0pt 0pt 0pt 0pt;"&gt;&lt;span style="color:#000000;background-color:transparent;font-family:Calibri;font-size:11pt;font-weight:normal;font-style:normal;"&gt;&amp;nbsp;&lt;/span&gt;&lt;/p&gt;&lt;p style="text-align:left;text-indent:0pt;margin:0pt 0pt 0pt 0pt;"&gt;&lt;span style="color:#000000;background-color:transparent;font-family:Calibri;font-size:11pt;font-weight:normal;font-style:normal;"&gt;Output: Reachable network, travel time estimates and accessibility geometry.&lt;/span&gt;&lt;/p&gt;&lt;p style="text-align:left;text-indent:0pt;margin:0pt 0pt 0pt 0pt;"&gt;&lt;span style="color:#000000;background-color:transparent;font-family:Calibri;font-size:11pt;font-weight:normal;font-style:normal;"&gt;&amp;nbsp;&lt;/span&gt;&lt;/p&gt;&lt;p style="text-align:left;text-indent:0pt;margin:0pt 0pt 0pt 0pt;"&gt;&lt;span style="color:#000000;background-color:transparent;font-family:Calibri;font-size:11pt;font-weight:normal;font-style:normal;"&gt;Business rules: RULE-001, RULE-004, RULE-005&lt;/span&gt;&lt;/p&gt;&lt;p style="text-align:left;text-indent:0pt;margin:0pt 0pt 0pt 0pt;"&gt;&lt;span style="color:#000000;background-color:transparent;font-family:Calibri;font-size:11pt;font-weight:normal;font-style:normal;"&gt;&amp;nbsp;&lt;/span&gt;&lt;/p&gt;&lt;p style="text-align:left;text-indent:0pt;margin:0pt 0pt 0pt 0pt;"&gt;&lt;span style="color:#000000;background-color:transparent;font-family:Calibri;font-size:11pt;font-weight:normal;font-style:normal;"&gt;Related requirements: BR-002&lt;/span&gt;&lt;/p&gt;</documentation>
+      <extensionElements>
+        <bizagi:BizagiExtensions xmlns:bizagi="http://www.bizagi.com/bpmn20">
+          <bizagi:BizagiProperties>
+            <bizagi:BizagiProperty name="bgColor" value="#ECEFFF" />
+            <bizagi:BizagiProperty name="borderColor" value="#03689A" />
+            <bizagi:BizagiProperty name="textColor" value="Black" />
+            <bizagi:BizagiProperty name="textBackgroundColor" value="Transparent" />
+            <bizagi:BizagiProperty name="textDirection" value="" />
+            <bizagi:BizagiProperty name="runtimeProperties" value="{&quot;cost&quot;:0,&quot;priority&quot;:0,&quot;isBot&quot;:false,&quot;asynchronousBehavior&quot;:{}}" />
+          </bizagi:BizagiProperties>
+        </bizagi:BizagiExtensions>
+      </extensionElements>
+      <incoming>Id_ab2387c3-60c8-43d0-9ff0-b91a19f2e15d</incoming>
+      <outgoing>Id_51e81549-7673-43f4-b56e-28ac5f976fde</outgoing>
+    </serviceTask>
+    <sequenceFlow id="Id_51e81549-7673-43f4-b56e-28ac5f976fde" sourceRef="Id_54d5097a-5207-4b2e-af79-5308b7177d86" targetRef="Id_f590b26c-a14b-4f69-8f3b-d511519aab31">
+      <extensionElements>
+        <bizagi:BizagiExtensions xmlns:bizagi="http://www.bizagi.com/bpmn20">
+          <bizagi:BizagiProperties>
+            <bizagi:BizagiProperty name="bgColor" value="White" />
+            <bizagi:BizagiProperty name="borderColor" value="Black" />
+            <bizagi:BizagiProperty name="textColor" value="Black" />
+            <bizagi:BizagiProperty name="textBackgroundColor" value="Transparent" />
+            <bizagi:BizagiProperty name="textDirection" value="" />
+          </bizagi:BizagiProperties>
+        </bizagi:BizagiExtensions>
+      </extensionElements>
+    </sequenceFlow>
+    <serviceTask id="Id_f590b26c-a14b-4f69-8f3b-d511519aab31" name="TB-07:&#xA;Calculate market indicators">
+      <extensionElements>
+        <bizagi:BizagiExtensions xmlns:bizagi="http://www.bizagi.com/bpmn20">
+          <bizagi:BizagiProperties>
+            <bizagi:BizagiProperty name="bgColor" value="#ECEFFF" />
+            <bizagi:BizagiProperty name="borderColor" value="#03689A" />
+            <bizagi:BizagiProperty name="textColor" value="Black" />
+            <bizagi:BizagiProperty name="textBackgroundColor" value="Transparent" />
+            <bizagi:BizagiProperty name="textDirection" value="" />
+            <bizagi:BizagiProperty name="runtimeProperties" value="{&quot;cost&quot;:0,&quot;priority&quot;:0,&quot;isBot&quot;:false,&quot;asynchronousBehavior&quot;:{}}" />
+          </bizagi:BizagiProperties>
+        </bizagi:BizagiExtensions>
+      </extensionElements>
+      <incoming>Id_51e81549-7673-43f4-b56e-28ac5f976fde</incoming>
+      <outgoing>Id_4c0b651b-269f-4f32-9a86-f6dd78b96fb9</outgoing>
+    </serviceTask>
+    <sequenceFlow id="Id_4c0b651b-269f-4f32-9a86-f6dd78b96fb9" sourceRef="Id_f590b26c-a14b-4f69-8f3b-d511519aab31" targetRef="Id_d73c878a-a9ed-4343-a76a-3fe65288235e">
+      <extensionElements>
+        <bizagi:BizagiExtensions xmlns:bizagi="http://www.bizagi.com/bpmn20">
+          <bizagi:BizagiProperties>
+            <bizagi:BizagiProperty name="bgColor" value="White" />
+            <bizagi:BizagiProperty name="borderColor" value="Black" />
+            <bizagi:BizagiProperty name="textColor" value="Black" />
+            <bizagi:BizagiProperty name="textBackgroundColor" value="Transparent" />
+            <bizagi:BizagiProperty name="textDirection" value="" />
+          </bizagi:BizagiProperties>
+        </bizagi:BizagiExtensions>
+      </extensionElements>
+    </sequenceFlow>
+    <serviceTask id="Id_d73c878a-a9ed-4343-a76a-3fe65288235e" name="TB-08:&#xA; Calculate location ranking">
+      <documentation>&lt;p style="text-align:left;text-indent:0pt;margin:0pt 0pt 0pt 0pt;"&gt;&lt;a name="_dx_frag_StartFragment"&gt;&lt;/a&gt;&lt;span style="color:#000000;background-color:transparent;font-family:Calibri;font-size:11pt;font-weight:normal;font-style:normal;"&gt;DescriptionNormalise assessment indicators and calculate weighted scores for each candidate location.InputAssessment indicators, criteria weights.OutputIndividual criterion scores, final scores and location ranking.Business rulesRULE-001, RULE-002, RULE-003, RULE-004Related requirementsBR-005, BR-006&lt;/span&gt;&lt;a name="_dx_frag_EndFragment"&gt;&lt;/a&gt;&lt;/p&gt;</documentation>
+      <extensionElements>
+        <bizagi:BizagiExtensions xmlns:bizagi="http://www.bizagi.com/bpmn20">
+          <bizagi:BizagiProperties>
+            <bizagi:BizagiProperty name="bgColor" value="#ECEFFF" />
+            <bizagi:BizagiProperty name="borderColor" value="#03689A" />
+            <bizagi:BizagiProperty name="textColor" value="Black" />
+            <bizagi:BizagiProperty name="textBackgroundColor" value="Transparent" />
+            <bizagi:BizagiProperty name="textDirection" value="" />
+            <bizagi:BizagiProperty name="runtimeProperties" value="{&quot;cost&quot;:0,&quot;priority&quot;:0,&quot;isBot&quot;:false,&quot;asynchronousBehavior&quot;:{}}" />
+          </bizagi:BizagiProperties>
+        </bizagi:BizagiExtensions>
+      </extensionElements>
+      <incoming>Id_4c0b651b-269f-4f32-9a86-f6dd78b96fb9</incoming>
+      <outgoing>Id_39fa55f5-6f65-40dd-97fe-35255ac2a6dd</outgoing>
+    </serviceTask>
+    <serviceTask id="Id_211e6376-3cd4-4423-a77f-c7bfcd0f1411" name="TB-09:&#xA; Present assessment results">
+      <documentation>&lt;p style="text-align:left;text-indent:0pt;margin:0pt 0pt 0pt 0pt;"&gt;&lt;a name="_dx_frag_StartFragment"&gt;&lt;/a&gt;&lt;span style="color:#000000;background-color:transparent;font-family:Calibri;font-size:11pt;font-weight:normal;font-style:normal;"&gt;DescriptionPresent spatial analysis results and comparative indicators in an interactive geographical interface.InputAccessibility geometries, market indicators, location ranking.OutputMap layers, comparative indicators and ranking.Business rulesRULE-005, RULE-006Related requirementsBR-007&lt;/span&gt;&lt;a name="_dx_frag_EndFragment"&gt;&lt;/a&gt;&lt;/p&gt;</documentation>
+      <extensionElements>
+        <bizagi:BizagiExtensions xmlns:bizagi="http://www.bizagi.com/bpmn20">
+          <bizagi:BizagiProperties>
+            <bizagi:BizagiProperty name="bgColor" value="#ECEFFF" />
+            <bizagi:BizagiProperty name="borderColor" value="#03689A" />
+            <bizagi:BizagiProperty name="textColor" value="Black" />
+            <bizagi:BizagiProperty name="textBackgroundColor" value="Transparent" />
+            <bizagi:BizagiProperty name="textDirection" value="" />
+            <bizagi:BizagiProperty name="runtimeProperties" value="{&quot;cost&quot;:0,&quot;priority&quot;:0,&quot;isBot&quot;:false,&quot;asynchronousBehavior&quot;:{}}" />
+          </bizagi:BizagiProperties>
+        </bizagi:BizagiExtensions>
+      </extensionElements>
+      <incoming>Id_39fa55f5-6f65-40dd-97fe-35255ac2a6dd</incoming>
+      <outgoing>Id_021a11f7-c50e-4fa0-8c63-8ea137cbcf1f</outgoing>
+    </serviceTask>
+    <sequenceFlow id="Id_39fa55f5-6f65-40dd-97fe-35255ac2a6dd" sourceRef="Id_d73c878a-a9ed-4343-a76a-3fe65288235e" targetRef="Id_211e6376-3cd4-4423-a77f-c7bfcd0f1411">
+      <extensionElements>
+        <bizagi:BizagiExtensions xmlns:bizagi="http://www.bizagi.com/bpmn20">
+          <bizagi:BizagiProperties>
+            <bizagi:BizagiProperty name="bgColor" value="White" />
+            <bizagi:BizagiProperty name="borderColor" value="Black" />
+            <bizagi:BizagiProperty name="textColor" value="Black" />
+            <bizagi:BizagiProperty name="textBackgroundColor" value="Transparent" />
+            <bizagi:BizagiProperty name="textDirection" value="" />
+          </bizagi:BizagiProperties>
+        </bizagi:BizagiExtensions>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="Id_021a11f7-c50e-4fa0-8c63-8ea137cbcf1f" sourceRef="Id_211e6376-3cd4-4423-a77f-c7bfcd0f1411" targetRef="Id_a6766b6a-b433-4692-85a5-ef3eeddf8392">
+      <extensionElements>
+        <bizagi:BizagiExtensions xmlns:bizagi="http://www.bizagi.com/bpmn20">
+          <bizagi:BizagiProperties>
+            <bizagi:BizagiProperty name="bgColor" value="White" />
+            <bizagi:BizagiProperty name="borderColor" value="Black" />
+            <bizagi:BizagiProperty name="textColor" value="Black" />
+            <bizagi:BizagiProperty name="textBackgroundColor" value="Transparent" />
+            <bizagi:BizagiProperty name="textDirection" value="" />
+          </bizagi:BizagiProperties>
+        </bizagi:BizagiExtensions>
+      </extensionElements>
+    </sequenceFlow>
+    <task id="Id_a6766b6a-b433-4692-85a5-ef3eeddf8392" name="TB-10: Review and compare locations">
+      <extensionElements>
+        <bizagi:BizagiExtensions xmlns:bizagi="http://www.bizagi.com/bpmn20">
+          <bizagi:BizagiProperties>
+            <bizagi:BizagiProperty name="bgColor" value="#ECEFFF" />
+            <bizagi:BizagiProperty name="borderColor" value="#03689A" />
+            <bizagi:BizagiProperty name="textColor" value="Black" />
+            <bizagi:BizagiProperty name="textBackgroundColor" value="Transparent" />
+            <bizagi:BizagiProperty name="textDirection" value="" />
+          </bizagi:BizagiProperties>
+        </bizagi:BizagiExtensions>
+      </extensionElements>
+      <incoming>Id_021a11f7-c50e-4fa0-8c63-8ea137cbcf1f</incoming>
+      <outgoing>Id_769b7e78-20d2-4e9e-b500-bd13d809957e</outgoing>
+    </task>
+    <sequenceFlow id="Id_769b7e78-20d2-4e9e-b500-bd13d809957e" sourceRef="Id_a6766b6a-b433-4692-85a5-ef3eeddf8392" targetRef="Id_756000c9-a458-4027-95ff-19ee7f327563">
+      <extensionElements>
+        <bizagi:BizagiExtensions xmlns:bizagi="http://www.bizagi.com/bpmn20">
+          <bizagi:BizagiProperties>
+            <bizagi:BizagiProperty name="bgColor" value="White" />
+            <bizagi:BizagiProperty name="borderColor" value="Black" />
+            <bizagi:BizagiProperty name="textColor" value="Black" />
+            <bizagi:BizagiProperty name="textBackgroundColor" value="Transparent" />
+            <bizagi:BizagiProperty name="textDirection" value="" />
+          </bizagi:BizagiProperties>
+        </bizagi:BizagiExtensions>
+      </extensionElements>
+    </sequenceFlow>
+    <exclusiveGateway id="Id_87c975fd-770f-43c9-bf60-3523b45712ba" name="Recommendation accepted?" gatewayDirection="Diverging">
+      <documentation />
+      <extensionElements>
+        <bizagi:BizagiExtensions xmlns:bizagi="http://www.bizagi.com/bpmn20">
+          <bizagi:BizagiProperties>
+            <bizagi:BizagiProperty name="bgColor" value="#FFFFCC" />
+            <bizagi:BizagiProperty name="borderColor" value="#A6A61D" />
+            <bizagi:BizagiProperty name="textColor" value="Black" />
+            <bizagi:BizagiProperty name="textBackgroundColor" value="Transparent" />
+            <bizagi:BizagiProperty name="textDirection" value="" />
+          </bizagi:BizagiProperties>
+        </bizagi:BizagiExtensions>
+      </extensionElements>
+      <incoming>Id_80cffe79-e0c4-43f5-a125-f4caa1d07600</incoming>
+      <outgoing>Id_3466b32b-dd1c-49f9-a696-cd5f3e26f5b8</outgoing>
+      <outgoing>Id_0aa3bee0-1907-4f92-a348-b5cc9ca0a41a</outgoing>
+    </exclusiveGateway>
+    <sequenceFlow id="Id_80cffe79-e0c4-43f5-a125-f4caa1d07600" sourceRef="Id_756000c9-a458-4027-95ff-19ee7f327563" targetRef="Id_87c975fd-770f-43c9-bf60-3523b45712ba">
+      <extensionElements>
+        <bizagi:BizagiExtensions xmlns:bizagi="http://www.bizagi.com/bpmn20">
+          <bizagi:BizagiProperties>
+            <bizagi:BizagiProperty name="bgColor" value="White" />
+            <bizagi:BizagiProperty name="borderColor" value="Black" />
+            <bizagi:BizagiProperty name="textColor" value="Black" />
+            <bizagi:BizagiProperty name="textBackgroundColor" value="Transparent" />
+            <bizagi:BizagiProperty name="textDirection" value="" />
+          </bizagi:BizagiProperties>
+        </bizagi:BizagiExtensions>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="Id_3466b32b-dd1c-49f9-a696-cd5f3e26f5b8" name="Yes" sourceRef="Id_87c975fd-770f-43c9-bf60-3523b45712ba" targetRef="Id_54a7690b-66fc-4f24-bf71-f3889b8a6018">
+      <documentation />
+      <extensionElements>
+        <bizagi:BizagiExtensions xmlns:bizagi="http://www.bizagi.com/bpmn20">
+          <bizagi:BizagiProperties>
+            <bizagi:BizagiProperty name="bgColor" value="White" />
+            <bizagi:BizagiProperty name="borderColor" value="Black" />
+            <bizagi:BizagiProperty name="textColor" value="Black" />
+            <bizagi:BizagiProperty name="textBackgroundColor" value="Transparent" />
+            <bizagi:BizagiProperty name="textDirection" value="" />
+          </bizagi:BizagiProperties>
+        </bizagi:BizagiExtensions>
+      </extensionElements>
+    </sequenceFlow>
+    <task id="Id_4e0770a3-5330-4004-8c9f-584a153112e1" name="TB-15: Correct parameters or locations">
+      <extensionElements>
+        <bizagi:BizagiExtensions xmlns:bizagi="http://www.bizagi.com/bpmn20">
+          <bizagi:BizagiProperties>
+            <bizagi:BizagiProperty name="bgColor" value="#ECEFFF" />
+            <bizagi:BizagiProperty name="borderColor" value="#03689A" />
+            <bizagi:BizagiProperty name="textColor" value="Black" />
+            <bizagi:BizagiProperty name="textBackgroundColor" value="Transparent" />
+            <bizagi:BizagiProperty name="textDirection" value="" />
+          </bizagi:BizagiProperties>
+        </bizagi:BizagiExtensions>
+      </extensionElements>
+      <incoming>Id_1c793923-7298-4066-bd81-83ab17c2ab83</incoming>
+      <outgoing>Id_c3b11619-0e94-4619-ac2d-be0fc9a64272</outgoing>
+    </task>
+    <sequenceFlow id="Id_1c793923-7298-4066-bd81-83ab17c2ab83" sourceRef="Id_9fb15b81-4785-4002-9015-30e0e4a8615f" targetRef="Id_4e0770a3-5330-4004-8c9f-584a153112e1">
+      <extensionElements>
+        <bizagi:BizagiExtensions xmlns:bizagi="http://www.bizagi.com/bpmn20">
+          <bizagi:BizagiProperties>
+            <bizagi:BizagiProperty name="bgColor" value="White" />
+            <bizagi:BizagiProperty name="borderColor" value="Black" />
+            <bizagi:BizagiProperty name="textColor" value="Black" />
+            <bizagi:BizagiProperty name="textBackgroundColor" value="Transparent" />
+            <bizagi:BizagiProperty name="textDirection" value="" />
+          </bizagi:BizagiProperties>
+        </bizagi:BizagiExtensions>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="Id_c3b11619-0e94-4619-ac2d-be0fc9a64272" sourceRef="Id_4e0770a3-5330-4004-8c9f-584a153112e1" targetRef="Id_30754d5f-019a-40e5-b6c1-81b1b9cd67f3">
+      <extensionElements>
+        <bizagi:BizagiExtensions xmlns:bizagi="http://www.bizagi.com/bpmn20">
+          <bizagi:BizagiProperties>
+            <bizagi:BizagiProperty name="bgColor" value="White" />
+            <bizagi:BizagiProperty name="borderColor" value="Black" />
+            <bizagi:BizagiProperty name="textColor" value="Black" />
+            <bizagi:BizagiProperty name="textBackgroundColor" value="Transparent" />
+            <bizagi:BizagiProperty name="textDirection" value="" />
+          </bizagi:BizagiProperties>
+        </bizagi:BizagiExtensions>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="Id_0aa3bee0-1907-4f92-a348-b5cc9ca0a41a" name="No" sourceRef="Id_87c975fd-770f-43c9-bf60-3523b45712ba" targetRef="Id_2a53d02f-5d62-44e0-af15-4f091769cc96">
+      <documentation />
+      <extensionElements>
+        <bizagi:BizagiExtensions xmlns:bizagi="http://www.bizagi.com/bpmn20">
+          <bizagi:BizagiProperties>
+            <bizagi:BizagiProperty name="bgColor" value="White" />
+            <bizagi:BizagiProperty name="borderColor" value="Black" />
+            <bizagi:BizagiProperty name="textColor" value="Black" />
+            <bizagi:BizagiProperty name="textBackgroundColor" value="Transparent" />
+            <bizagi:BizagiProperty name="textDirection" value="" />
+          </bizagi:BizagiProperties>
+        </bizagi:BizagiExtensions>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="Id_e6db499c-2456-4eaf-bb7f-b91ad47993c1" sourceRef="Id_2a53d02f-5d62-44e0-af15-4f091769cc96" targetRef="Id_1275d750-007e-4d49-beed-6641e141d6b8">
+      <extensionElements>
+        <bizagi:BizagiExtensions xmlns:bizagi="http://www.bizagi.com/bpmn20">
+          <bizagi:BizagiProperties>
+            <bizagi:BizagiProperty name="bgColor" value="White" />
+            <bizagi:BizagiProperty name="borderColor" value="Black" />
+            <bizagi:BizagiProperty name="textColor" value="Black" />
+            <bizagi:BizagiProperty name="textBackgroundColor" value="Transparent" />
+            <bizagi:BizagiProperty name="textDirection" value="" />
+          </bizagi:BizagiProperties>
+        </bizagi:BizagiExtensions>
+      </extensionElements>
+    </sequenceFlow>
+  </process>
+  <collaboration id="Id_850006e5-0961-4ee4-bcbd-56a6660b9fd0" name="BP-002 – TO-BE Location Assessment">
+    <participant id="Id_6bb4e187-7252-4fbb-8bbe-2e0aae5778a8" name="Main Process" processRef="Id_8d951c03-4b43-448e-af5c-bbd46b39c21d">
+      <extensionElements>
+        <bizagi:BizagiExtensions xmlns:bizagi="http://www.bizagi.com/bpmn20">
+          <bizagi:BizagiProperties>
+            <bizagi:BizagiProperty name="bgColor" value="White" />
+            <bizagi:BizagiProperty name="borderColor" value="Black" />
+            <bizagi:BizagiProperty name="textColor" value="Black" />
+            <bizagi:BizagiProperty name="textBackgroundColor" value="Transparent" />
+            <bizagi:BizagiProperty name="textDirection" value="" />
+            <bizagi:BizagiProperty name="isMainParticipant" />
+          </bizagi:BizagiProperties>
+        </bizagi:BizagiExtensions>
+      </extensionElements>
+    </participant>
+    <participant id="Id_f912de8f-8de5-4980-bfe4-2573801818a9" name="Service Facility Operator" processRef="Id_8e429489-5710-4366-b44e-12f5864e88e2">
+      <documentation />
+      <extensionElements>
+        <bizagi:BizagiExtensions xmlns:bizagi="http://www.bizagi.com/bpmn20">
+          <bizagi:BizagiProperties>
+            <bizagi:BizagiProperty name="bgColor" value="White" />
+            <bizagi:BizagiProperty name="borderColor" value="Black" />
+            <bizagi:BizagiProperty name="textColor" value="Black" />
+            <bizagi:BizagiProperty name="textBackgroundColor" value="Transparent" />
+            <bizagi:BizagiProperty name="textDirection" value="" />
+          </bizagi:BizagiProperties>
+        </bizagi:BizagiExtensions>
+      </extensionElements>
+    </participant>
+  </collaboration>
+  <BPMNDiagram id="Diagram_4dd9099f-4dfc-44fc-ae65-aee70ee16206" xmlns="http://www.omg.org/spec/BPMN/20100524/DI">
+    <BPMNPlane id="DiagramElement_9443413d-8374-442d-b351-4994b9f7e743" bpmnElement="Id_850006e5-0961-4ee4-bcbd-56a6660b9fd0">
+      <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+      <BPMNShape id="DiagramElement_0c7ef1e1-4225-46c4-bf5a-e57a9ac29d36" bpmnElement="Id_6bb4e187-7252-4fbb-8bbe-2e0aae5778a8" isHorizontal="true">
+        <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <Bounds x="30" y="30" width="0" height="0" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+        <BPMNLabel id="DiagramElement_4e7419d2-90ca-4932-9556-cb6d482957fc" labelStyle="Style_84749f91-4df8-4a37-a5c2-3f300f544d50">
+          <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+          <Bounds x="0" y="0" width="0" height="0" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+        </BPMNLabel>
+      </BPMNShape>
+      <BPMNShape id="DiagramElement_681406bb-0fc6-498c-93fc-6dfc98592815" bpmnElement="Id_f912de8f-8de5-4980-bfe4-2573801818a9" isHorizontal="true">
+        <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <Bounds x="105" y="30" width="2110" height="961" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+        <BPMNLabel id="DiagramElement_f897a15f-3991-4cc6-a18c-03ae897a2c52" labelStyle="Style_95bd3a22-b987-4725-bbc6-95468b470be6">
+          <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+          <Bounds x="105" y="30" width="0" height="0" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+        </BPMNLabel>
+      </BPMNShape>
+      <BPMNShape id="DiagramElement_088751b7-2ec5-4610-a526-0a59536917f5" bpmnElement="Id_99d2ba44-aced-4765-ac24-f7343e8a3f48" isHorizontal="true">
+        <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <Bounds x="50" y="30" width="2060" height="320" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+        <BPMNLabel id="DiagramElement_1de36f14-5754-409e-b2d5-5f80c6895dc4" labelStyle="Style_1ffd3cf9-4f2b-4354-87b2-8803aeb95966">
+          <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+          <Bounds x="155" y="30" width="2060" height="320" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+        </BPMNLabel>
+      </BPMNShape>
+      <BPMNShape id="DiagramElement_0f65a0db-6571-4d18-ad51-16613e725813" bpmnElement="Id_98fc2b36-6413-414b-b001-d03016025489" isHorizontal="true">
+        <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <Bounds x="50" y="350" width="2060" height="273" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+        <BPMNLabel id="DiagramElement_83e3f7a3-6d6f-4d39-b66e-5facc5d38a16" labelStyle="Style_86dbc06d-6245-4b0a-87a7-086392e201a5">
+          <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+          <Bounds x="155" y="350" width="2060" height="273" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+        </BPMNLabel>
+      </BPMNShape>
+      <BPMNShape id="DiagramElement_7c06b6d2-43ee-45ab-84c8-bf30679f1592" bpmnElement="Id_69aabfde-af9b-4072-9e2e-faf1979e309e" isHorizontal="true">
+        <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <Bounds x="50" y="623" width="2060" height="368" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+        <BPMNLabel id="DiagramElement_d6ddb160-a229-4f50-be34-7d3d977965a4" labelStyle="Style_fe1d0440-f203-450a-a21d-3c7adb56109f">
+          <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+          <Bounds x="155" y="623" width="2060" height="368" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+        </BPMNLabel>
+      </BPMNShape>
+      <BPMNShape id="DiagramElement_36630604-462b-470a-aa45-a64fae8c9cfb" bpmnElement="Id_faa04aef-3246-420e-94eb-c32a98b35be8">
+        <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <Bounds x="214" y="166" width="30" height="30" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+        <BPMNLabel id="DiagramElement_7478a7b9-b1a6-43d7-afdf-2d147977ea17" labelStyle="Style_561b11f5-cced-4518-98fc-93b9a8f99ffb">
+          <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+          <Bounds x="184" y="204" width="90" height="42" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+        </BPMNLabel>
+      </BPMNShape>
+      <BPMNShape id="DiagramElement_9e0c0526-b1e8-4ef4-a538-1283f6b289b5" bpmnElement="Id_1275d750-007e-4d49-beed-6641e141d6b8">
+        <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <Bounds x="285" y="151" width="90" height="79" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+        <BPMNLabel id="DiagramElement_83e25f6d-9b47-4586-b00b-7a137e9421cd" labelStyle="Style_a28bf41d-caaf-4daf-a6bc-b33fbf9f20bf">
+          <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+          <Bounds x="0" y="0" width="90" height="79" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+        </BPMNLabel>
+      </BPMNShape>
+      <BPMNShape id="DiagramElement_4c973217-7d6b-4bc5-82b1-756689d62b60" bpmnElement="Id_547f25e6-b8f0-4a66-8a85-156ed44e24c0">
+        <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <Bounds x="403" y="161" width="90" height="60" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+        <BPMNLabel id="DiagramElement_ea546321-1747-4295-8a9d-d91a2f11eb42" labelStyle="Style_e7176949-a055-4e61-b72b-0e8bb16a2a5d">
+          <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+          <Bounds x="0" y="0" width="90" height="60" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+        </BPMNLabel>
+      </BPMNShape>
+      <BPMNEdge id="DiagramElement_d95f03b0-a9d0-4983-907f-213911cb5dbf" bpmnElement="Id_ef0224f5-e5da-43bd-83bd-8ad3bc223e07">
+        <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <waypoint x="375" y="191" xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <waypoint x="403" y="191" xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+      </BPMNEdge>
+      <BPMNEdge id="DiagramElement_ce021308-3d1f-4eca-b8b3-d45cfbbc53bb" bpmnElement="Id_d7627d75-76fe-4261-b523-a530ee831aa3">
+        <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <waypoint x="244" y="181" xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <waypoint x="285" y="181" xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+      </BPMNEdge>
+      <BPMNShape id="DiagramElement_4107e6c1-4644-4bc4-9d59-7adfdad0bc3f" bpmnElement="Id_756000c9-a458-4027-95ff-19ee7f327563">
+        <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <Bounds x="1449" y="712" width="103" height="60" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+        <BPMNLabel id="DiagramElement_a8f0e553-37e1-4405-95b9-9f5d3dca565f" labelStyle="Style_713d2daf-669d-47a6-beb3-6bf578495cfa">
+          <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+          <Bounds x="0" y="0" width="103" height="60" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+        </BPMNLabel>
+      </BPMNShape>
+      <BPMNEdge id="DiagramElement_2d6ed9c3-f4a5-457e-92d6-ee55cb574eb6" bpmnElement="Id_272592ae-b399-4d82-bf43-af3e441bcba1">
+        <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <waypoint x="493" y="191" xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <waypoint x="511" y="191" xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <waypoint x="511" y="439" xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <waypoint x="528" y="439" xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+      </BPMNEdge>
+      <BPMNShape id="DiagramElement_b23712e5-4401-45ff-ab96-038e184106da" bpmnElement="Id_2a53d02f-5d62-44e0-af15-4f091769cc96">
+        <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <Bounds x="1679" y="810" width="90" height="60" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+        <BPMNLabel id="DiagramElement_8f26b6e8-09f9-4daf-8127-fbb0edbd1a1c" labelStyle="Style_04393cd6-fe3b-4f24-9268-5d7e89e22443">
+          <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+          <Bounds x="0" y="0" width="90" height="60" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+        </BPMNLabel>
+      </BPMNShape>
+      <BPMNShape id="DiagramElement_6a4f5c86-c64f-4067-986c-84b60fa43564" bpmnElement="Id_54a7690b-66fc-4f24-bf71-f3889b8a6018">
+        <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <Bounds x="1679" y="712" width="90" height="60" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+        <BPMNLabel id="DiagramElement_cfcbcf18-dfe7-4507-bf84-0349c9da528b" labelStyle="Style_5ec30be1-1b40-48be-ab8d-7661c9e10211">
+          <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+          <Bounds x="0" y="0" width="90" height="60" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+        </BPMNLabel>
+      </BPMNShape>
+      <BPMNShape id="DiagramElement_b7568877-29dc-4507-b065-d81415e6f524" bpmnElement="Id_5361ae95-d0af-4d64-b321-db27d72ef0b9">
+        <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <Bounds x="1812" y="727" width="30" height="30" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+        <BPMNLabel id="DiagramElement_51f64d42-13b3-4bbd-973a-4c800e0d6fb8" labelStyle="Style_871943bf-b297-449a-a54e-6c4bc51eac96">
+          <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+          <Bounds x="1782" y="765" width="90" height="46" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+        </BPMNLabel>
+      </BPMNShape>
+      <BPMNEdge id="DiagramElement_69da0acb-ce3f-4c0a-9b34-6d4f7d60d15d" bpmnElement="Id_66d2f5ce-6bea-4c9b-9db1-f9cc3460d096">
+        <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <waypoint x="1769" y="742" xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <waypoint x="1812" y="742" xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+      </BPMNEdge>
+      <BPMNShape id="DiagramElement_a6241a66-09e0-4f97-a3b5-a0bfcc59dd92" bpmnElement="Id_f264ec0d-45fb-4cbf-bdca-fdb2971e5522">
+        <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <Bounds x="644" y="414" width="40" height="50" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+        <BPMNLabel id="DiagramElement_fa73dcc8-5ac1-4b95-9bb6-cfb636ce3919" labelStyle="Style_4dc79df8-f657-45c1-90a4-87327b6cb387">
+          <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+          <Bounds x="623" y="473" width="90" height="51" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+        </BPMNLabel>
+      </BPMNShape>
+      <BPMNEdge id="DiagramElement_aecfbb04-2c88-4c4d-aedf-5fe55b51d390" bpmnElement="Id_ab2387c3-60c8-43d0-9ff0-b91a19f2e15d">
+        <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <waypoint x="684" y="439" xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <waypoint x="713" y="439" xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <waypoint x="713" y="517" xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <waypoint x="741" y="517" xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <BPMNLabel id="DiagramElement_c49d00fe-33e6-4ffe-bb50-f1cce66cce83" labelStyle="Style_2175549e-1ad9-4fd2-ac26-ee92ffa2a7ed">
+          <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+          <Bounds x="650" y="417" width="90" height="30" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+        </BPMNLabel>
+      </BPMNEdge>
+      <BPMNEdge id="DiagramElement_9aed80de-e9a6-4db4-bdde-0a115acf10e9" bpmnElement="Id_f0ab9375-6de1-4aa2-9d63-95847ea7da18">
+        <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <waypoint x="664" y="414" xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <waypoint x="664" y="399" xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <waypoint x="741" y="399" xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <BPMNLabel id="DiagramElement_9c56686e-caea-4ca2-b86c-dadec5ee368a" labelStyle="Style_b0e5eaa5-524b-491b-b901-fe933aa44fd5">
+          <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+          <Bounds x="648" y="376.5" width="90" height="30" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+        </BPMNLabel>
+      </BPMNEdge>
+      <BPMNShape id="DiagramElement_b50207c0-66d9-4048-84a1-d385e26116b9" bpmnElement="Id_9fb15b81-4785-4002-9015-30e0e4a8615f">
+        <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <Bounds x="741" y="369" width="125" height="60" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+        <BPMNLabel id="DiagramElement_48fb53e3-33a9-4156-a990-6b68e13e7906" labelStyle="Style_95e9beb2-7382-4a24-9de3-1f5624063b9b">
+          <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+          <Bounds x="741" y="369" width="125" height="60" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+        </BPMNLabel>
+      </BPMNShape>
+      <BPMNShape id="DiagramElement_70ec6905-22be-41b6-8122-87b62f40da9a" bpmnElement="Id_30754d5f-019a-40e5-b6c1-81b1b9cd67f3">
+        <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <Bounds x="528" y="409" width="90" height="60" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+        <BPMNLabel id="DiagramElement_c2f9e089-9046-4623-87ec-9d8f88b08344" labelStyle="Style_dc9d3008-75dd-429a-8328-7a21cb530e97">
+          <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+          <Bounds x="528" y="409" width="90" height="60" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+        </BPMNLabel>
+      </BPMNShape>
+      <BPMNEdge id="DiagramElement_020742cd-7ce1-4d8e-a60e-583f5ba65260" bpmnElement="Id_99c91b79-d7c4-4db5-b2f6-2674c1a63044">
+        <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <waypoint x="618" y="439" xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <waypoint x="644" y="439" xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+      </BPMNEdge>
+      <BPMNShape id="DiagramElement_bb38aa1f-1a2e-4d9a-b5a4-ea98df1e57bb" bpmnElement="Id_54d5097a-5207-4b2e-af79-5308b7177d86">
+        <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <Bounds x="741" y="487" width="99" height="60" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+        <BPMNLabel id="DiagramElement_7717377e-9d5d-44f3-8f3b-e8acc2aa9495" labelStyle="Style_ca5e0727-1e91-4c4d-b50e-cfbe835a5bdb">
+          <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+          <Bounds x="741" y="487" width="99" height="60" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+        </BPMNLabel>
+      </BPMNShape>
+      <BPMNEdge id="DiagramElement_d8dda744-f1dd-4d2b-86f3-b1d1883f99cb" bpmnElement="Id_51e81549-7673-43f4-b56e-28ac5f976fde">
+        <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <waypoint x="840" y="517" xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <waypoint x="874" y="517" xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+      </BPMNEdge>
+      <BPMNShape id="DiagramElement_224c3262-71b8-415b-82dd-334c4f8641f4" bpmnElement="Id_f590b26c-a14b-4f69-8f3b-d511519aab31">
+        <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <Bounds x="874" y="487" width="90" height="60" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+        <BPMNLabel id="DiagramElement_fc656cd9-5646-47bc-bc84-b6f5c242e6b1" labelStyle="Style_b2622550-89de-42d9-aba4-6544dcf9a4ed">
+          <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+          <Bounds x="874" y="487" width="90" height="60" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+        </BPMNLabel>
+      </BPMNShape>
+      <BPMNEdge id="DiagramElement_bf954802-206b-4415-805b-caa6e2a3f1c5" bpmnElement="Id_4c0b651b-269f-4f32-9a86-f6dd78b96fb9">
+        <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <waypoint x="964" y="517" xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <waypoint x="1006" y="517" xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+      </BPMNEdge>
+      <BPMNShape id="DiagramElement_392af08b-531c-4fa2-95b9-d98ce8e21eeb" bpmnElement="Id_d73c878a-a9ed-4343-a76a-3fe65288235e">
+        <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <Bounds x="1006" y="487" width="90" height="60" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+        <BPMNLabel id="DiagramElement_b54843e7-7fc2-4647-b0aa-3a1eba34eedb" labelStyle="Style_0b0a4bba-0002-428d-8f65-e5453c845eb5">
+          <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+          <Bounds x="1006" y="487" width="90" height="60" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+        </BPMNLabel>
+      </BPMNShape>
+      <BPMNShape id="DiagramElement_c82a6cb7-480f-43c9-8b39-80fea8ccd229" bpmnElement="Id_211e6376-3cd4-4423-a77f-c7bfcd0f1411">
+        <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <Bounds x="1137" y="487" width="90" height="60" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+        <BPMNLabel id="DiagramElement_26dffefd-3c79-450a-af76-63ea3dd34579" labelStyle="Style_16ad49b1-c10e-4a5c-bb1b-d847bc09f67b">
+          <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+          <Bounds x="1137" y="487" width="90" height="60" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+        </BPMNLabel>
+      </BPMNShape>
+      <BPMNEdge id="DiagramElement_4811d833-e3e0-40cd-a25d-749d1d88232f" bpmnElement="Id_39fa55f5-6f65-40dd-97fe-35255ac2a6dd">
+        <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <waypoint x="1096" y="517" xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <waypoint x="1137" y="517" xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+      </BPMNEdge>
+      <BPMNEdge id="DiagramElement_03e0297c-f82e-4b8e-8fe0-01fcefad4f9b" bpmnElement="Id_021a11f7-c50e-4fa0-8c63-8ea137cbcf1f">
+        <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <waypoint x="1227" y="517" xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <waypoint x="1246" y="517" xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <waypoint x="1246" y="197" xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <waypoint x="1302" y="197" xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+      </BPMNEdge>
+      <BPMNShape id="DiagramElement_a988a33e-2a7b-41dd-b60e-a23f34e36e1d" bpmnElement="Id_a6766b6a-b433-4692-85a5-ef3eeddf8392">
+        <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <Bounds x="1302" y="167" width="90" height="60" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+        <BPMNLabel id="DiagramElement_f10a428d-30b4-495d-880a-6f35e8e39e33" labelStyle="Style_3843de8e-604e-45aa-809a-e09886df170c">
+          <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+          <Bounds x="0" y="0" width="0" height="0" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+        </BPMNLabel>
+      </BPMNShape>
+      <BPMNEdge id="DiagramElement_7cd3664a-6196-44dd-b484-bc21226b286c" bpmnElement="Id_769b7e78-20d2-4e9e-b500-bd13d809957e">
+        <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <waypoint x="1392" y="197" xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <waypoint x="1421" y="197" xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <waypoint x="1421" y="742" xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <waypoint x="1449" y="742" xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+      </BPMNEdge>
+      <BPMNShape id="DiagramElement_c4ba09c8-64c6-4fbb-9b8b-0ce097e60347" bpmnElement="Id_87c975fd-770f-43c9-bf60-3523b45712ba">
+        <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <Bounds x="1594" y="722" width="40" height="40" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+        <BPMNLabel id="DiagramElement_7481f550-6dea-498c-9e8d-e2635e15b3c7" labelStyle="Style_376c284a-efec-403c-bcc1-abaed431eb77">
+          <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+          <Bounds x="1565" y="677" width="103" height="46" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+        </BPMNLabel>
+      </BPMNShape>
+      <BPMNEdge id="DiagramElement_14945e76-794d-49f2-a081-1e0d91e4e4a3" bpmnElement="Id_80cffe79-e0c4-43f5-a125-f4caa1d07600">
+        <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <waypoint x="1552" y="742" xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <waypoint x="1594" y="742" xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+      </BPMNEdge>
+      <BPMNEdge id="DiagramElement_bd70180c-86ed-47ca-904f-c3237cc8b23d" bpmnElement="Id_3466b32b-dd1c-49f9-a696-cd5f3e26f5b8">
+        <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <waypoint x="1634" y="742" xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <waypoint x="1679" y="742" xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <BPMNLabel id="DiagramElement_bd34367f-a797-42cb-bf56-8b58b82e8e84" labelStyle="Style_d5ffa92e-025b-4d1b-9f7c-06b3d0011f38">
+          <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+          <Bounds x="1634" y="715" width="0" height="0" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+        </BPMNLabel>
+      </BPMNEdge>
+      <BPMNShape id="DiagramElement_fcd989da-5502-44ec-a270-d83e54a07df7" bpmnElement="Id_4e0770a3-5330-4004-8c9f-584a153112e1">
+        <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <Bounds x="839" y="186" width="90" height="60" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+        <BPMNLabel id="DiagramElement_eb4b5da5-d977-4bc2-aa6e-a22bf2c26c88" labelStyle="Style_0455a2aa-6b47-4c9f-afba-219ff1cf1dbc">
+          <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+          <Bounds x="0" y="0" width="90" height="60" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+        </BPMNLabel>
+      </BPMNShape>
+      <BPMNEdge id="DiagramElement_2683a3f3-cbe3-4936-b225-aef172158d7f" bpmnElement="Id_1c793923-7298-4066-bd81-83ab17c2ab83">
+        <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <waypoint x="866" y="399" xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <waypoint x="884" y="399" xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <waypoint x="884" y="246" xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+      </BPMNEdge>
+      <BPMNEdge id="DiagramElement_0868b043-eedf-47a3-871a-a1ea1e3d4d53" bpmnElement="Id_c3b11619-0e94-4619-ac2d-be0fc9a64272">
+        <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <waypoint x="839" y="216" xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <waypoint x="573" y="216" xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <waypoint x="573" y="409" xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+      </BPMNEdge>
+      <BPMNEdge id="DiagramElement_602ca432-f6e2-42a3-9f3b-5287696c5c34" bpmnElement="Id_0aa3bee0-1907-4f92-a348-b5cc9ca0a41a">
+        <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <waypoint x="1614" y="762" xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <waypoint x="1614" y="840" xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <waypoint x="1679" y="840" xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <BPMNLabel id="DiagramElement_1872dbc8-06c9-4cc6-b5d0-1207d03e61e1" labelStyle="Style_8ec7de23-ea34-40ea-97f4-7fef87a88050">
+          <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+          <Bounds x="1614" y="762" width="0" height="0" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+        </BPMNLabel>
+      </BPMNEdge>
+      <BPMNEdge id="DiagramElement_bf03e1e2-b985-4e51-a6a8-3227046175bb" bpmnElement="Id_e6db499c-2456-4eaf-bb7f-b91ad47993c1">
+        <extension xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <waypoint x="1769" y="840" xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <waypoint x="1783" y="840" xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <waypoint x="1783" y="884" xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <waypoint x="324" y="884" xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+        <waypoint x="324" y="230" xmlns="http://www.omg.org/spec/DD/20100524/DI" />
+      </BPMNEdge>
+    </BPMNPlane>
+    <BPMNLabelStyle id="Style_84749f91-4df8-4a37-a5c2-3f300f544d50">
+      <Font name="Segoe UI" size="10" isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+    </BPMNLabelStyle>
+    <BPMNLabelStyle id="Style_95bd3a22-b987-4725-bbc6-95468b470be6">
+      <Font name="Segoe UI" size="10" isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+    </BPMNLabelStyle>
+    <BPMNLabelStyle id="Style_1ffd3cf9-4f2b-4354-87b2-8803aeb95966">
+      <Font name="Segoe UI" size="8" isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+    </BPMNLabelStyle>
+    <BPMNLabelStyle id="Style_86dbc06d-6245-4b0a-87a7-086392e201a5">
+      <Font name="Segoe UI" size="8" isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+    </BPMNLabelStyle>
+    <BPMNLabelStyle id="Style_fe1d0440-f203-450a-a21d-3c7adb56109f">
+      <Font name="Segoe UI" size="8" isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+    </BPMNLabelStyle>
+    <BPMNLabelStyle id="Style_561b11f5-cced-4518-98fc-93b9a8f99ffb">
+      <Font name="Segoe UI" size="8" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+    </BPMNLabelStyle>
+    <BPMNLabelStyle id="Style_a28bf41d-caaf-4daf-a6bc-b33fbf9f20bf">
+      <Font name="Segoe UI" size="8" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+    </BPMNLabelStyle>
+    <BPMNLabelStyle id="Style_e7176949-a055-4e61-b72b-0e8bb16a2a5d">
+      <Font name="Segoe UI" size="8" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+    </BPMNLabelStyle>
+    <BPMNLabelStyle id="Style_713d2daf-669d-47a6-beb3-6bf578495cfa">
+      <Font name="Segoe UI" size="8" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+    </BPMNLabelStyle>
+    <BPMNLabelStyle id="Style_04393cd6-fe3b-4f24-9268-5d7e89e22443">
+      <Font name="Segoe UI" size="8" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+    </BPMNLabelStyle>
+    <BPMNLabelStyle id="Style_5ec30be1-1b40-48be-ab8d-7661c9e10211">
+      <Font name="Segoe UI" size="8" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+    </BPMNLabelStyle>
+    <BPMNLabelStyle id="Style_871943bf-b297-449a-a54e-6c4bc51eac96">
+      <Font name="Segoe UI" size="8" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+    </BPMNLabelStyle>
+    <BPMNLabelStyle id="Style_4dc79df8-f657-45c1-90a4-87327b6cb387">
+      <Font name="Segoe UI" size="8" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+    </BPMNLabelStyle>
+    <BPMNLabelStyle id="Style_2175549e-1ad9-4fd2-ac26-ee92ffa2a7ed">
+      <Font name="Segoe UI" size="8" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+    </BPMNLabelStyle>
+    <BPMNLabelStyle id="Style_b0e5eaa5-524b-491b-b901-fe933aa44fd5">
+      <Font name="Segoe UI" size="8" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+    </BPMNLabelStyle>
+    <BPMNLabelStyle id="Style_95e9beb2-7382-4a24-9de3-1f5624063b9b">
+      <Font name="Segoe UI" size="8" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+    </BPMNLabelStyle>
+    <BPMNLabelStyle id="Style_dc9d3008-75dd-429a-8328-7a21cb530e97">
+      <Font name="Segoe UI" size="8" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+    </BPMNLabelStyle>
+    <BPMNLabelStyle id="Style_ca5e0727-1e91-4c4d-b50e-cfbe835a5bdb">
+      <Font name="Segoe UI" size="8" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+    </BPMNLabelStyle>
+    <BPMNLabelStyle id="Style_b2622550-89de-42d9-aba4-6544dcf9a4ed">
+      <Font name="Segoe UI" size="8" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+    </BPMNLabelStyle>
+    <BPMNLabelStyle id="Style_0b0a4bba-0002-428d-8f65-e5453c845eb5">
+      <Font name="Segoe UI" size="8" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+    </BPMNLabelStyle>
+    <BPMNLabelStyle id="Style_16ad49b1-c10e-4a5c-bb1b-d847bc09f67b">
+      <Font name="Segoe UI" size="8" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+    </BPMNLabelStyle>
+    <BPMNLabelStyle id="Style_3843de8e-604e-45aa-809a-e09886df170c">
+      <Font name="Segoe UI" size="8" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+    </BPMNLabelStyle>
+    <BPMNLabelStyle id="Style_376c284a-efec-403c-bcc1-abaed431eb77">
+      <Font name="Segoe UI" size="8" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+    </BPMNLabelStyle>
+    <BPMNLabelStyle id="Style_d5ffa92e-025b-4d1b-9f7c-06b3d0011f38">
+      <Font name="Segoe UI" size="8" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+    </BPMNLabelStyle>
+    <BPMNLabelStyle id="Style_0455a2aa-6b47-4c9f-afba-219ff1cf1dbc">
+      <Font name="Segoe UI" size="8" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+    </BPMNLabelStyle>
+    <BPMNLabelStyle id="Style_8ec7de23-ea34-40ea-97f4-7fef87a88050">
+      <Font name="Segoe UI" size="8" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" xmlns="http://www.omg.org/spec/DD/20100524/DC" />
+    </BPMNLabelStyle>
+  </BPMNDiagram>
+</definitions>
