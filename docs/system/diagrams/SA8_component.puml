@@ -1,0 +1,50 @@
+@startuml
+ title GeoRoute Intelligence - Component Diagram
+ skinparam componentStyle uml2
+ skinparam shadowing false
+ left to right direction
+ actor "Expansion Manager" as User
+ actor "Data Administrator" as Admin
+ cloud "Basemap Provider" as Tiles
+ cloud "OpenStreetMap" as OSM
+ cloud "Population Data Source" as Pop
+ rectangle "GeoRoute Intelligence" {
+   component "WebGIS Frontend
+JavaScript + Leaflet" as UI
+   component "REST API
+FastAPI + Pydantic" as API
+   component "Assessment Service" as S
+   component "Routing Engine
+NetworkX" as R
+   component "Market Analytics
+Python / spatial SQL" as M
+   component "Scoring Engine
+Python" as C
+   component "Spatial Repository
+SQL / PostGIS adapter" as Repo
+   component "Data Pipeline
+OSMnx + GeoPandas" as ETL
+   database "PostgreSQL / PostGIS" as DB
+   UI ..> API : HTTP / JSON / GeoJSON
+   API ..> S : assessment requests
+   API ..> R : route requests
+   API ..> Repo : dataset metadata
+   S ..> R : routing / accessibility
+   S ..> M : market indicators
+   S ..> C : ranking
+   S ..> Repo : snapshot metadata
+   R ..> Repo : graph initialisation
+   M ..> Repo : demand / competitors
+   Repo ..> DB : spatial SQL
+   ETL ..> DB : versioned import
+ }
+ User --> UI
+ Admin --> ETL : CLI / offline import
+ UI ..> Tiles : HTTPS / map tiles
+ ETL ..> OSM : acquisition
+ ETL ..> Pop : acquisition
+ note bottom of S
+ Logical modules in one backend process;
+ not independently deployed microservices.
+ end note
+@enduml

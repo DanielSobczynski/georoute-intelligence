@@ -1,0 +1,69 @@
+@startuml
+
+title UC-05 - Location Assessment Activity Diagram
+
+skinparam shadowing false
+
+|Expansion Manager|
+start
+:Select candidate locations;
+:Configure assessment parameters;
+:Submit assessment request;
+
+|GeoRoute Intelligence|
+:Validate input parameters;
+
+if (Input valid?) then (Yes)
+else (No)
+    :Return validation errors;
+    stop
+endif
+
+:Load required spatial datasets;
+
+if (Required data available?) then (Yes)
+else (No)
+    :Return data availability error;
+    stop
+endif
+
+while (Unprocessed candidate exists?) is (Yes)
+
+    :Select next candidate location;
+    :Associate location with road network;
+
+    if (Network association successful?) then (Yes)
+    else (No)
+        :Return location error;
+        stop
+    endif
+
+    :Calculate reachable road network;
+    :Generate accessibility geometry;
+    :Calculate potential demand indicators;
+
+    if (Competition criterion enabled?) then (Yes)
+        :Calculate competitor indicators;
+    endif
+
+    if (Required indicators available?) then (Yes)
+        :Collect candidate results;
+    else (No)
+        :Return analytical data error;
+        stop
+    endif
+
+endwhile (No)
+
+:Normalise assessment indicators;
+:Calculate weighted scores;
+:Rank candidate locations;
+:Prepare assessment metadata;
+:Return assessment results;
+
+|Expansion Manager|
+:Review map and location ranking;
+
+stop
+
+@enduml

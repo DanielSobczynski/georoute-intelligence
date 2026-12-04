@@ -1,0 +1,55 @@
+@startuml
+
+title GeoRoute Intelligence - Use Case Diagram
+
+left to right direction
+skinparam shadowing false
+skinparam packageStyle rectangle
+
+actor "Expansion Manager" as Manager
+actor "Data Administrator" as Admin
+actor "Basemap Provider" as Basemap
+
+rectangle "GeoRoute Intelligence" {
+
+    usecase "UC-01\nExplore interactive map" as UC01
+    usecase "UC-02\nManage candidate locations" as UC02
+    usecase "UC-03\nConfigure assessment" as UC03
+    usecase "UC-04\nCalculate route" as UC04
+    usecase "UC-05\nRun location assessment" as UC05
+    usecase "UC-06\nCompare assessment results" as UC06
+    usecase "UC-07\nExport assessment results" as UC07
+    usecase "UC-08\nPrepare spatial datasets" as UC08
+
+    usecase "UC-09\nValidate assessment inputs" as UC09
+    usecase "UC-10\nCalculate network accessibility" as UC10
+    usecase "UC-11\nEvaluate market potential" as UC11
+    usecase "UC-12\nCalculate location ranking" as UC12
+    usecase "UC-13\nAssess competition" as UC13
+}
+
+Manager -- UC01
+Manager -- UC02
+Manager -- UC03
+Manager -- UC04
+Manager -- UC05
+Manager -- UC06
+Manager -- UC07
+
+Admin -- UC08
+
+UC01 -- Basemap
+
+UC05 ..> UC09 : <<include>>
+UC05 ..> UC10 : <<include>>
+UC05 ..> UC11 : <<include>>
+UC05 ..> UC12 : <<include>>
+
+UC13 ..> UC11 : <<extend>>
+
+note right of UC13
+  Condition:
+  Competition criterion enabled
+end note
+
+@enduml

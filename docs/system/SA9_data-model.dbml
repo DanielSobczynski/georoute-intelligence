@@ -1,0 +1,53 @@
+Table dataset_snapshot {
+  snapshot_id uuid [pk]
+  label text [not null]
+  created_at timestamptz [not null]
+  status text [not null]
+  coverage "geometry(MultiPolygon,4326)" [not null]
+  metadata jsonb [not null]
+}
+Table road_node {
+  snapshot_id uuid [not null]
+  node_id bigint [not null]
+  geom "geometry(Point,4326)" [not null]
+  indexes { (snapshot_id, node_id) [pk] }
+}
+Table road_edge {
+  snapshot_id uuid [not null]
+  u bigint [not null]
+  v bigint [not null]
+  edge_key integer [not null]
+  length_m double [not null]
+  speed_kph double [not null]
+  travel_time_s double [not null]
+  highway text
+  geom "geometry(LineString,4326)" [not null]
+  indexes { (snapshot_id, u, v, edge_key) [pk] }
+}
+Table demand_point {
+  snapshot_id uuid [not null]
+  demand_id text [not null]
+  node_id bigint
+  population double [not null]
+  snap_distance_m double
+  geom "geometry(Point,4326)" [not null]
+  indexes { (snapshot_id, demand_id) [pk] }
+}
+Table competitor {
+  snapshot_id uuid [not null]
+  competitor_id text [not null]
+  node_id bigint
+  name text
+  category text [not null]
+  snap_distance_m double
+  geom "geometry(Point,4326)" [not null]
+  indexes { (snapshot_id, competitor_id) [pk] }
+}
+Ref: road_node.snapshot_id > dataset_snapshot.snapshot_id
+Ref: road_edge.snapshot_id > dataset_snapshot.snapshot_id
+Ref: demand_point.snapshot_id > dataset_snapshot.snapshot_id
+Ref: competitor.snapshot_id > dataset_snapshot.snapshot_id
+Ref: road_edge.(snapshot_id, u) > road_node.(snapshot_id, node_id)
+Ref: road_edge.(snapshot_id, v) > road_node.(snapshot_id, node_id)
+Ref: demand_point.(snapshot_id, node_id) > road_node.(snapshot_id, node_id)
+Ref: competitor.(snapshot_id, node_id) > road_node.(snapshot_id, node_id)

@@ -1,0 +1,63 @@
+@startuml
+ title GeoRoute Intelligence - Logical Data Model
+ hide circle
+ skinparam linetype ortho
+ entity "dataset_snapshot" as DS {
+   * snapshot_id : uuid <<PK>>
+   --
+   label : text
+   created_at : timestamptz
+   status : text
+   coverage : MultiPolygon(4326)
+   metadata : jsonb
+ }
+ entity "road_node" as RN {
+   * snapshot_id : uuid <<PK, FK>>
+   * node_id : bigint <<PK>>
+   --
+   geom : Point(4326)
+ }
+ entity "road_edge" as RE {
+   * snapshot_id : uuid <<PK, FK>>
+   * u : bigint <<PK, FK>>
+   * v : bigint <<PK, FK>>
+   * edge_key : integer <<PK>>
+   --
+   length_m : double
+   speed_kph : double
+   travel_time_s : double
+   highway : text
+   geom : LineString(4326)
+ }
+ entity "demand_point" as DP {
+   * snapshot_id : uuid <<PK, FK>>
+   * demand_id : text <<PK>>
+   --
+   node_id : bigint <<FK, nullable>>
+   population : double
+   snap_distance_m : double
+   geom : Point(4326)
+ }
+ entity "competitor" as CO {
+   * snapshot_id : uuid <<PK, FK>>
+   * competitor_id : text <<PK>>
+   --
+   node_id : bigint <<FK, nullable>>
+   name : text
+   category : text
+   snap_distance_m : double
+   geom : Point(4326)
+ }
+ DS ||--o{ RN
+ DS ||--o{ RE
+ DS ||--o{ DP
+ DS ||--o{ CO
+ RN ||--o{ RE : source (u)
+ RN ||--o{ RE : target (v)
+ RN |o--o{ DP : snapped to
+ RN |o--o{ CO : snapped to
+ note bottom of DP
+ Population proxy: representative point per source cell.
+ Nullable node means unmatched record; not zero demand.
+ end note
+@enduml

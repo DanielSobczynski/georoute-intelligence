@@ -1,0 +1,38 @@
+@startuml
+ title UC-04 - Calculate Route
+ skinparam shadowing false
+ actor "Expansion Manager" as U
+ boundary "WebGIS Frontend" as UI
+ control "REST API" as API
+ participant "Routing Engine" as R
+ U -> UI : Select origin, destination and optimisation
+ UI -> API : POST /api/v1/routes
+ API -> API : Validate coordinates and optimisation
+ alt Invalid request
+   API --> UI : 422 ErrorResponse
+ else Valid request
+   API -> R : calculate_route(origin, destination, optimisation)
+   R -> R : Obtain preloaded directed graph
+   alt Graph unavailable
+     R --> API : DataUnavailable
+     API --> UI : 503 ErrorResponse
+   else Graph ready
+     R -> R : Snap endpoints to nearest network nodes
+     alt Endpoint outside tolerance
+       R --> API : InvalidLocation
+       API --> UI : 422 ErrorResponse
+     else Endpoints valid
+       R -> R : Find shortest path by length or static travel time
+       alt No path
+         R --> API : NoRoute
+         API --> UI : 422 ErrorResponse
+       else Path found
+         R -> R : Resolve edge keys and build route geometry
+         R --> API : Route, distance, travel time, snapshot metadata
+         API --> UI : 200 RouteResponse
+         UI --> U : Display route and estimated costs
+       end
+     end
+   end
+ end
+@enduml

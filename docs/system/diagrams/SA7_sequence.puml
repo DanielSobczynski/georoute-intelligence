@@ -1,0 +1,65 @@
+@startuml
+ title UC-05 - Run Location Assessment
+ skinparam shadowing false
+ actor "Expansion Manager" as U
+ boundary "WebGIS Frontend" as UI
+ control "REST API" as API
+ control "Assessment Service" as S
+ participant "Spatial Repository" as Repo
+ database "PostGIS" as DB
+ participant "Routing Engine" as R
+ participant "Market Analytics" as M
+ participant "Scoring Engine" as C
+ U -> UI : Select candidates, threshold, direction, weights
+ U -> UI : Run assessment
+ UI -> API : POST /api/v1/assessments
+ API -> API : Validate request schema and business rules
+ alt Invalid request
+   API --> UI : 422 ErrorResponse
+ else Valid request
+   API -> S : run_assessment(request)
+   S -> Repo : get_active_snapshot()
+   Repo -> DB : Read active snapshot metadata
+   DB --> Repo : Dataset version and coverage
+   Repo --> S : Snapshot metadata / data readiness
+   alt Required dataset unavailable
+     S --> API : DataUnavailable
+     API --> UI : 503 ErrorResponse
+   else Data ready
+     S -> R : get_graph(snapshot_id)
+     R --> S : Preloaded directed graph
+     loop Each candidate (2-5), while no error
+       S -> R : snap_to_network(candidate)
+       R --> S : Node or location error
+       break Invalid candidate / snap outside tolerance
+         S --> API : CandidateError
+         API --> UI : 422 ErrorResponse
+       end
+       S -> R : accessibility(node, threshold, direction)
+       R --> S : Node costs, reachable edges, approximate geometry
+       S -> M : calculate_indicators(node_costs, snapshot_id, criteria)
+       M -> Repo : Read population and optional competitor records
+       Repo -> DB : Query records linked to reachable nodes
+       DB --> Repo : Demand and competitor records
+       Repo --> M : Records and metadata
+       opt Competition criterion enabled
+         M -> M : Count accessible competitors
+       end
+       M --> S : Raw indicators or data quality error
+       break Required coverage/data insufficient
+         S --> API : DataUnavailable
+         API --> UI : 503 ErrorResponse
+       end
+     end
+     S -> C : normalise_and_rank(all_indicators, weights)
+     C --> S : Criterion scores, final scores, tied ranks
+     S --> API : AssessmentResult + metadata
+     API --> UI : 200 AssessmentResponse
+     UI --> U : Display accessibility map, indicators and ranking
+   end
+ end
+ note over API, S
+ Unexpected processing errors return a generic 500 response.
+ No partial ranking is returned on a failed assessment.
+ end note
+@enduml
