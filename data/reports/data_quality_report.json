@@ -1,0 +1,113 @@
+{
+    "checks": {
+        "Graph is directed": true,
+        "Graph is multigraph": true,
+        "Graph is not empty": true,
+        "All edges have valid travel costs": true,
+        "Demand: unique IDs": true,
+        "Demand: valid point geometries": true,
+        "Demand: valid CRS": true,
+        "Demand: valid node references": true,
+        "Demand: valid snapping distances": true,
+        "Demand: consistent snapping status": true,
+        "POI: unique IDs": true,
+        "POI: valid point geometries": true,
+        "POI: valid CRS": true,
+        "POI: valid node references": true,
+        "POI: valid snapping distances": true,
+        "POI: consistent snapping status": true,
+        "Population values are non-negative": true,
+        "Population preserved during snapping": true
+    },
+    "network": {
+        "nodes": 21467,
+        "edges": 47886,
+        "invalid_edges": 0,
+        "weak_components": 99,
+        "strong_components": 165,
+        "largest_wcc_nodes": 21197,
+        "largest_scc_nodes": 21114,
+        "largest_wcc_pct": 98.74225555503796,
+        "largest_scc_pct": 98.35561559603111
+    },
+    "coverage": {
+        "total_population": 1162391,
+        "matched_population": 1117747,
+        "population_coverage_pct": 96.15929579633703,
+        "demand_match_rate_pct": 86.18415188519477,
+        "poi_match_rate_pct": 96.30633071435022,
+        "competitor_match_rate_pct": 98.47328244274809,
+        "population_in_largest_wcc_pct": 95.32738983698256,
+        "population_in_largest_scc_pct": 95.1840645703554,
+        "krakow_population": 800873,
+        "krakow_population_coverage_pct": 99.27691406752382
+    },
+    "sensitivity_analysis": [
+        {
+            "tolerance_m": 100,
+            "demand_match_rate_pct": 47.27694090382387,
+            "population_coverage_pct": 70.99409751107845,
+            "poi_match_rate_pct": 76.42915199133026
+        },
+        {
+            "tolerance_m": 150,
+            "demand_match_rate_pct": 66.77957037169088,
+            "population_coverage_pct": 86.99181256565132,
+            "poi_match_rate_pct": 89.15379752551252
+        },
+        {
+            "tolerance_m": 200,
+            "demand_match_rate_pct": 78.91374751166177,
+            "population_coverage_pct": 93.25906687164645,
+            "poi_match_rate_pct": 94.05761762846564
+        },
+        {
+            "tolerance_m": 250,
+            "demand_match_rate_pct": 86.18415188519477,
+            "population_coverage_pct": 96.15929579633703,
+            "poi_match_rate_pct": 96.30633071435022
+        },
+        {
+            "tolerance_m": 300,
+            "demand_match_rate_pct": 90.929078646344,
+            "population_coverage_pct": 97.66094197219353,
+            "poi_match_rate_pct": 97.6067912941389
+        },
+        {
+            "tolerance_m": 400,
+            "demand_match_rate_pct": 96.22663933208545,
+            "population_coverage_pct": 99.10314171393276,
+            "poi_match_rate_pct": 98.98853066016436
+        },
+        {
+            "tolerance_m": 500,
+            "demand_match_rate_pct": 98.4579730813798,
+            "population_coverage_pct": 99.64607434159419,
+            "poi_match_rate_pct": 99.57554411631897
+        }
+    ],
+    "coverage_targets": {
+        "population_coverage_pct": {
+            "target": 95,
+            "actual": 96.15929579633703,
+            "passed": true
+        },
+        "demand_match_rate_pct": {
+            "target": 90,
+            "actual": 86.18415188519477,
+            "passed": false
+        },
+        "poi_match_rate_pct": {
+            "target": 90,
+            "actual": 96.30633071435022,
+            "passed": true
+        },
+        "competitor_match_rate_pct": {
+            "target": 95,
+            "actual": 98.47328244274809,
+            "passed": true
+        }
+    },
+    "integrity_checks_passed": true,
+    "coverage_targets_met": false
+}
