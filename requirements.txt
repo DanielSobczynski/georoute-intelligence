@@ -1,0 +1,14 @@
+osmnx==2.2.0
+networkx
+geopandas
+shapely
+pyproj
+pyogrio
+pandas
+numpy
+sqlalchemy
+geoalchemy2
+psycopg[binary]
+python-dotenv
+requests
+pytest
