@@ -1,0 +1,66 @@
+{
+  "snapshot_id": "94852227-18a3-4a53-a532-125ce034d984",
+  "checks": [
+    {
+      "name": "Health",
+      "http_status": 200,
+      "elapsed_ms": 2.883
+    },
+    {
+      "name": "Dataset",
+      "http_status": 200,
+      "elapsed_ms": 9.424
+    },
+    {
+      "name": "Route distance",
+      "http_status": 200,
+      "elapsed_ms": 31.559
+    },
+    {
+      "name": "Route time",
+      "http_status": 200,
+      "elapsed_ms": 31.382
+    },
+    {
+      "name": "Same node",
+      "http_status": 200,
+      "elapsed_ms": 2.444
+    },
+    {
+      "name": "Default assessment",
+      "http_status": 200,
+      "elapsed_ms": 7922.711
+    },
+    {
+      "name": "Equal weights assessment",
+      "http_status": 200,
+      "elapsed_ms": 5676.692
+    },
+    {
+      "name": "Invalid profile",
+      "http_status": 422,
+      "elapsed_ms": 2.012
+    },
+    {
+      "name": "Outside study area",
+      "http_status": 422,
+      "elapsed_ms": 2.011
+    },
+    {
+      "name": "Invalid cutoff",
+      "http_status": 422,
+      "elapsed_ms": 1.335
+    },
+    {
+      "name": "Unnormalisable weights",
+      "http_status": 422,
+      "elapsed_ms": 1.66
+    },
+    {
+      "name": "Duplicate candidates",
+      "http_status": 422,
+      "elapsed_ms": 1.81
+    }
+  ],
+  "openapi_version": "3.1.0"
+}

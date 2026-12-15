@@ -1,0 +1,578 @@
+openapi: 3.0.3
+info:
+  title: GeoRoute Intelligence API
+  version: 0.1.0
+  description: Proposed synchronous MVP contract. No authentication or persisted assessment
+    history. Coordinates are longitude/latitude. JSON geometry objects conform to
+    the documented GeoJSON geometry subset.
+servers:
+- url: /api/v1
+paths:
+  /health:
+    get:
+      summary: Check application readiness
+      operationId: getHealth
+      responses:
+        '200':
+          description: Ready
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+        '503':
+          description: Not ready
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+  /datasets:
+    get:
+      summary: Read active dataset metadata and supported options
+      operationId: getDatasets
+      responses:
+        '200':
+          description: Active snapshot
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DatasetResponse'
+        '503':
+          description: No active ready snapshot
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Unexpected server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /routes:
+    post:
+      summary: Calculate a point-to-point route
+      operationId: calculateRoute
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RouteRequest'
+            example:
+              origin:
+              - 19.94
+              - 50.06
+              destination:
+              - 19.91
+              - 50.08
+              optimisation: time
+              profile: driving
+      responses:
+        '200':
+          description: Calculation successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RouteResponse'
+        '422':
+          description: Invalid input or no valid route
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          description: Required datasets or graph unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Unexpected server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /assessments:
+    post:
+      summary: Calculate and compare candidate locations
+      operationId: runAssessment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AssessmentRequest'
+            example:
+              candidates:
+              - id: A
+                name: Candidate A
+                coordinates:
+                - 19.94
+                - 50.06
+              - id: B
+                name: Candidate B
+                coordinates:
+                - 19.91
+                - 50.08
+              travel_time_s: 900
+              direction: inbound
+              profile: driving
+              weights:
+                accessible_population: 60
+                mean_travel_time: 40
+      responses:
+        '200':
+          description: Calculation successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AssessmentResponse'
+        '422':
+          description: Invalid input or no valid route
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          description: Required datasets or graph unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Unexpected server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+components:
+  schemas:
+    Coordinate:
+      type: array
+      items:
+        type: number
+      minItems: 2
+      maxItems: 2
+      description: '[longitude, latitude] in EPSG:4326; validate longitude [-180,180],
+        latitude [-90,90] and supported study area.'
+    Candidate:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+          minLength: 1
+          maxLength: 80
+        name:
+          type: string
+          minLength: 1
+          maxLength: 120
+        coordinates:
+          $ref: '#/components/schemas/Coordinate'
+      required:
+      - id
+      - name
+      - coordinates
+    Weights:
+      type: object
+      additionalProperties: false
+      properties:
+        accessible_population:
+          type: number
+          minimum: 0
+        mean_travel_time:
+          type: number
+          minimum: 0
+        competitor_count:
+          type: number
+          minimum: 0
+      required: []
+      description: Finite non-negative weights; at least one demand/time weight positive;
+        normalize sum to 1. Omitted criteria are disabled.
+    Point:
+      type: object
+      additionalProperties: false
+      properties:
+        type:
+          type: string
+          enum:
+          - Point
+        coordinates:
+          $ref: '#/components/schemas/Coordinate'
+      required:
+      - type
+      - coordinates
+    LineString:
+      type: object
+      additionalProperties: false
+      properties:
+        type:
+          type: string
+          enum:
+          - LineString
+        coordinates:
+          type: array
+          items:
+            $ref: '#/components/schemas/Coordinate'
+          minItems: 2
+      required:
+      - type
+      - coordinates
+    Polygon:
+      type: object
+      additionalProperties: false
+      properties:
+        type:
+          type: string
+          enum:
+          - Polygon
+        coordinates:
+          type: array
+          items: &id001
+            type: array
+            items:
+              $ref: '#/components/schemas/Coordinate'
+            minItems: 4
+            description: Closed linear ring; first and last positions must match.
+          minItems: 1
+      required:
+      - type
+      - coordinates
+    MultiPolygon:
+      type: object
+      additionalProperties: false
+      properties:
+        type:
+          type: string
+          enum:
+          - MultiPolygon
+        coordinates:
+          type: array
+          items:
+            type: array
+            items: *id001
+            minItems: 1
+          minItems: 1
+      required:
+      - type
+      - coordinates
+    RouteGeometry:
+      oneOf:
+      - $ref: '#/components/schemas/LineString'
+      - $ref: '#/components/schemas/Point'
+    AccessibilityGeometry:
+      oneOf:
+      - $ref: '#/components/schemas/Polygon'
+      - $ref: '#/components/schemas/MultiPolygon'
+      - $ref: '#/components/schemas/Point'
+      description: Approximate visualisation; Point fallback if no reachable edge.
+    Metadata:
+      type: object
+      additionalProperties: false
+      properties:
+        snapshot_id:
+          type: string
+          format: uuid
+        methodology_version:
+          type: string
+        sources:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            properties:
+              name:
+                type: string
+              url:
+                type: string
+                format: uri
+              acquired_on:
+                type: string
+                format: date
+              licence:
+                type: string
+              version:
+                type: string
+            required:
+            - name
+            - url
+            - acquired_on
+            - licence
+            - version
+          minItems: 1
+        assumptions:
+          type: array
+          items:
+            type: string
+        warnings:
+          type: array
+          items:
+            type: string
+        snap_tolerance_m:
+          type: number
+          minimum: 0
+        travel_time_model:
+          type: string
+          enum:
+          - static
+      required:
+      - snapshot_id
+      - methodology_version
+      - sources
+      - assumptions
+      - warnings
+      - snap_tolerance_m
+      - travel_time_model
+    AssessmentRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        candidates:
+          type: array
+          items:
+            $ref: '#/components/schemas/Candidate'
+          minItems: 2
+          maxItems: 5
+        travel_time_s:
+          type: integer
+          minimum: 60
+          maximum: 1800
+        direction:
+          type: string
+          enum:
+          - inbound
+          - outbound
+          default: inbound
+        profile:
+          type: string
+          enum:
+          - driving
+          default: driving
+        weights:
+          $ref: '#/components/schemas/Weights'
+      required:
+      - candidates
+      - travel_time_s
+      - weights
+      description: Candidate IDs unique. Defaults inbound and driving. Maximum 5 candidates
+        and 30 min cutoff are MVP guardrails.
+    RouteRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        origin:
+          $ref: '#/components/schemas/Coordinate'
+        destination:
+          $ref: '#/components/schemas/Coordinate'
+        optimisation:
+          type: string
+          enum:
+          - distance
+          - time
+        profile:
+          type: string
+          enum:
+          - driving
+          default: driving
+      required:
+      - origin
+      - destination
+      - optimisation
+    RawIndicators:
+      type: object
+      additionalProperties: false
+      properties:
+        accessible_population:
+          type: number
+          minimum: 0
+        mean_travel_time_s:
+          type: number
+          minimum: 0
+          nullable: true
+        competitor_count:
+          type: integer
+          minimum: 0
+      required:
+      - accessible_population
+      - mean_travel_time_s
+    CriterionScores:
+      type: object
+      additionalProperties: false
+      properties:
+        accessible_population:
+          type: number
+          minimum: 0
+          maximum: 100
+        mean_travel_time:
+          type: number
+          minimum: 0
+          maximum: 100
+        competitor_count:
+          type: number
+          minimum: 0
+          maximum: 100
+      required: []
+    CandidateResult:
+      type: object
+      additionalProperties: false
+      properties:
+        candidate:
+          $ref: '#/components/schemas/Candidate'
+        snapped_coordinates:
+          $ref: '#/components/schemas/Coordinate'
+        snap_distance_m:
+          type: number
+          minimum: 0
+        accessibility_geometry:
+          $ref: '#/components/schemas/AccessibilityGeometry'
+        indicators:
+          $ref: '#/components/schemas/RawIndicators'
+        criterion_scores:
+          $ref: '#/components/schemas/CriterionScores'
+        score:
+          type: number
+          minimum: 0
+          maximum: 100
+        rank:
+          type: integer
+          minimum: 1
+      required:
+      - candidate
+      - snapped_coordinates
+      - snap_distance_m
+      - accessibility_geometry
+      - indicators
+      - criterion_scores
+      - score
+      - rank
+      description: Score rounded to six decimals. Only enabled criteria appear in
+        criterion_scores.
+    AssessmentResponse:
+      type: object
+      additionalProperties: false
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Transient correlation ID, not a persisted resource.
+        parameters:
+          $ref: '#/components/schemas/AssessmentRequest'
+        normalised_weights:
+          $ref: '#/components/schemas/Weights'
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/CandidateResult'
+          minItems: 2
+          maxItems: 5
+        metadata:
+          $ref: '#/components/schemas/Metadata'
+      required:
+      - assessment_id
+      - parameters
+      - normalised_weights
+      - results
+      - metadata
+      description: Complete results, ordered by rank then candidate ID. Parameters
+        include resolved defaults.
+    RouteResponse:
+      type: object
+      additionalProperties: false
+      properties:
+        geometry:
+          $ref: '#/components/schemas/RouteGeometry'
+        distance_m:
+          type: number
+          minimum: 0
+        travel_time_s:
+          type: number
+          minimum: 0
+        origin_snap_distance_m:
+          type: number
+          minimum: 0
+        destination_snap_distance_m:
+          type: number
+          minimum: 0
+        snapped_origin:
+          $ref: '#/components/schemas/Coordinate'
+        snapped_destination:
+          $ref: '#/components/schemas/Coordinate'
+        optimisation:
+          type: string
+          enum:
+          - distance
+          - time
+        metadata:
+          $ref: '#/components/schemas/Metadata'
+      required:
+      - geometry
+      - distance_m
+      - travel_time_s
+      - origin_snap_distance_m
+      - destination_snap_distance_m
+      - snapped_origin
+      - snapped_destination
+      - optimisation
+      - metadata
+    HealthResponse:
+      type: object
+      additionalProperties: false
+      properties:
+        status:
+          type: string
+          enum:
+          - ready
+          - not_ready
+      required:
+      - status
+    DatasetResponse:
+      type: object
+      additionalProperties: false
+      properties:
+        metadata:
+          $ref: '#/components/schemas/Metadata'
+        competition_available:
+          type: boolean
+        study_area:
+          $ref: '#/components/schemas/MultiPolygon'
+        supported_profiles:
+          type: array
+          items:
+            type: string
+            enum:
+            - driving
+          minItems: 1
+      required:
+      - metadata
+      - competition_available
+      - study_area
+      - supported_profiles
+    ErrorResponse:
+      type: object
+      additionalProperties: false
+      properties:
+        code:
+          type: string
+          enum:
+          - INVALID_INPUT
+          - INVALID_LOCATION
+          - NO_ROUTE
+          - DATA_UNAVAILABLE
+          - INTERNAL_ERROR
+        message:
+          type: string
+        details:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            properties:
+              field:
+                type: string
+              message:
+                type: string
+            required:
+            - message
+      required:
+      - code
+      - message
