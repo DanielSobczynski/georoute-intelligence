@@ -8,6 +8,7 @@ from starlette.concurrency import run_in_threadpool
 from backend.app.core.config import load_settings
 from backend.app.api.router import router
 from backend.app.api.errors import register_error_handlers
+from backend.app.api.frontend import mount_frontend
 from backend.app.services.assessment import AssessmentService
 
 logger = logging.getLogger('uvicorn.error')
@@ -45,6 +46,7 @@ def create_app(settings=None, runtime_factory=None) -> FastAPI:
                   lifespan=lifespan, docs_url='/docs', redoc_url='/redoc')
     app.include_router(router, prefix=settings.api_prefix)
     register_error_handlers(app)
+    mount_frontend(app)
     return app
 
 

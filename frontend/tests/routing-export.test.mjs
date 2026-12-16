@@ -1,0 +1,17 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {buildRouteRequest,validateRoute} from '../js/routing.js';
+import {csvCell,assessmentCsv,assessmentGeoJson,routeCsv,routeGeoJson} from '../js/exports.js';
+const area={type:'Polygon',coordinates:[[[19,49],[21,49],[21,51],[19,51],[19,49]]]};
+const points={origin:[19.9,50],destination:[20,50]};
+const p=buildRouteRequest(points,'time',area);
+const r={geometry:{type:'LineString',coordinates:[points.origin,points.destination]},optimisation:'time',distance_m:100,travel_time_s:10,origin_snap_distance_m:0,destination_snap_distance_m:1,snapped_origin:points.origin,snapped_destination:points.destination,metadata:{snapshot_id:'snapshot'}};
+const a={assessment_id:'test',parameters:{direction:'inbound',profile:'driving',travel_time_s:900},normalised_weights:{accessible_population:.6,mean_travel_time:.4,competitor_count:0},metadata:{snapshot_id:'snapshot',warnings:['warning']},results:[{candidate:{id:'A',name:'=formula',coordinates:points.origin},snapped_coordinates:points.origin,snap_distance_m:0,indicators:{accessible_population:0,mean_travel_time_s:null,competitor_count:null},criterion_scores:{accessible_population:50},score:50,rank:1,accessibility_geometry:{type:'Point',coordinates:points.origin}}]};
+test('route payload keeps longitude latitude order and copies coordinates',()=>{assert.deepEqual(p,{...points,optimisation:'time',profile:'driving'});assert.notEqual(p.origin,points.origin);});
+test('missing, outside and invalid optimisation rejected',()=>{assert.throws(()=>buildRouteRequest({origin:null,destination:points.destination},'time',area));assert.throws(()=>buildRouteRequest({...points,origin:[0,0]},'time',area));assert.throws(()=>buildRouteRequest(points,'other',area));});
+test('same origin and destination allowed',()=>assert.deepEqual(buildRouteRequest({origin:points.origin,destination:points.origin},'distance',area).destination,points.origin));
+test('line and same-node point response accepted',()=>{assert.equal(validateRoute(r,p),r);assert.ok(validateRoute({...r,geometry:{type:'Point',coordinates:points.origin},distance_m:0,travel_time_s:0},p));});
+test('invalid geometry, cost, snapped coordinate, mode rejected',()=>{for(const bad of [{geometry:{type:'LineString',coordinates:[]}},{distance_m:-1},{snapped_origin:[999,50]},{optimisation:'distance'}])assert.throws(()=>validateRoute({...r,...bad},p));});
+test('CSV escaping and formula protection, numeric negatives and nulls',()=>{assert.equal(csvCell('a,"b"'),'"a,""b"""');assert.equal(csvCell('=1+1'),'"\'=1+1"');assert.equal(csvCell(-12),'"-12"');assert.equal(csvCell(null),'');assert.equal(csvCell(0),'"0"');});
+test('assessment export retains indicators and metadata',()=>{const g=assessmentGeoJson(a);assert.equal(g.features[0].properties.mean_travel_time_s,null);assert.equal(g.features[0].properties.accessible_population,0);assert.equal(g.features[0].properties.snapshot_id,'snapshot');assert.equal(g.features[0].geometry,a.results[0].accessibility_geometry);assert.deepEqual(g.metadata.warnings,['warning']);assert.match(assessmentCsv(a),/"'=formula"/);});
+test('route export preserves geometry and costs in original units',()=>{const g=routeGeoJson(r,p);assert.equal(g.features[0].geometry,r.geometry);assert.equal(g.features[0].properties.travel_time_s,10);assert.equal(g.features[0].properties.origin_longitude,19.9);assert.match(routeCsv(r,p),/distance_m/);});

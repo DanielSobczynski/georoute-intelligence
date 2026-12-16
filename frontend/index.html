@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="GeoRoute Intelligence — network-based location decision support for Krakow">
+  <title>GeoRoute Intelligence | WebGIS</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+  <link rel="stylesheet" href="./css/app.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 28 9v14l-12 6L4 23V9Z M4 9l12 7 12-7M16 16v13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="16" cy="16" r="3" fill="currentColor"/></svg><div><h1>GeoRoute Intelligence</h1><p>Geospatial decision support</p></div></div>
+    <div class="header-actions"><span id="api-status" class="status" role="status">Connecting…</span><a href="/docs" target="_blank" rel="noopener">API docs ↗</a></div>
+  </header>
+  <nav class="workspace-nav" aria-label="Workspace shortcuts"><a href="#controls">Controls</a><a href="#map">Map</a><a id="jump-results" href="#assessment-workspace">Results</a></nav>
+  <main class="workspace">
+    <aside id="controls" class="sidebar" aria-label="Dataset and analysis information"><div class="sidebar-content">
+      <div class="intro"><span class="eyebrow">Workspace / Krakow</span><h2>Location intelligence</h2></div>
+      <div class="workspace-modes" role="group" aria-label="Analysis mode"><button id="mode-assessment" class="secondary" type="button" aria-pressed="true">Assessment</button><button id="mode-routing" class="secondary" type="button" aria-pressed="false">Route planning</button></div>
+      <section id="candidate-panel" class="panel" aria-labelledby="candidate-heading">
+        <div class="section-title"><h3 id="candidate-heading">Candidates <span id="candidate-count" class="count">0 / 5</span></h3><button id="add-mode" class="secondary" type="button" aria-pressed="true" disabled>Add points</button></div>
+        <p id="candidate-hint" class="small muted">Loading study area…</p>
+        <div id="candidate-list" class="candidate-list"></div>
+        <div class="button-row"><button id="load-demo" type="button" class="secondary" disabled>Load example</button><button id="clear-candidates" type="button" class="secondary" disabled>Clear</button></div>
+      </section>
+      <section id="settings-panel" class="panel" aria-labelledby="settings-heading">
+        <h3 id="settings-heading">Analysis settings</h3>
+        <div class="field"><label for="direction">Direction</label><select id="direction"><option value="inbound">Inbound — reach a location</option><option value="outbound">Outbound — depart from a location</option></select></div>
+        <div class="field"><label for="cutoff">Travel time <output id="cutoff-label" for="cutoff">15 min</output></label><input id="cutoff" type="range" min="1" max="30" step="1" value="15"></div>
+        <p class="muted small">Driving · Static travel-time model</p>
+        <div class="section-title weights-title"><h3>Criteria weights</h3><button id="reset-weights" type="button" class="text-button">Reset</button></div>
+        <div class="field weight-field"><label for="weight-pop">Accessible population</label><input id="weight-pop" type="number" min="0" max="100" step="1" value="60" required></div>
+        <div class="field weight-field"><label for="weight-time">Mean travel time</label><input id="weight-time" type="number" min="0" max="100" step="1" value="40" required></div>
+        <div class="field weight-field"><label for="weight-comp">Competition</label><input id="weight-comp" type="number" min="0" max="100" step="1" value="0" required></div>
+        <div id="weight-summary" class="small muted" aria-live="polite"></div>
+      </section>
+      <section id="route-panel" class="panel" hidden>
+        <h3>Route endpoints</h3><p class="small muted">Choose an endpoint, then click inside Krakow.</p>
+        <div class="route-endpoint"><button id="pick-origin" type="button" class="secondary" aria-pressed="true">Origin</button><span id="origin-coords" class="small muted">Not selected</span></div>
+        <div class="route-endpoint"><button id="pick-destination" type="button" class="secondary" aria-pressed="false">Destination</button><span id="destination-coords" class="small muted">Not selected</span></div>
+        <div class="button-row"><button id="route-example" type="button" class="secondary">Load example</button><button id="route-swap" type="button" class="secondary">Swap</button><button id="route-clear" type="button" class="secondary">Clear</button></div>
+        <div class="field"><label for="route-optimisation">Optimisation</label><select id="route-optimisation"><option value="time">Fastest route</option><option value="distance">Shortest route</option></select></div>
+        <p class="small muted">Driving · Static travel-time model. Snapping offsets are not included in route costs.</p>
+      </section>
+      <details class="panel compact-details"><summary>Enter coordinates</summary>
+        <form id="coordinate-form" class="coordinate-form">
+          <p class="small muted">Use decimal degrees (longitude, latitude). In route mode, choose Origin or Destination first.</p>
+          <div class="field"><label for="coord-lon">Longitude</label><input id="coord-lon" type="number" min="-180" max="180" step="any" required placeholder="19.9100"></div>
+          <div class="field"><label for="coord-lat">Latitude</label><input id="coord-lat" type="number" min="-90" max="90" step="any" required placeholder="50.0600"></div>
+          <button id="apply-coordinates" class="secondary wide" type="submit" disabled>Add candidate</button>
+        </form>
+      </details>
+      <details class="panel compact-details"><summary>Active dataset</summary><button id="refresh" type="button" class="secondary wide">Refresh dataset</button>
+        <dl class="facts"><div><dt>Snapshot</dt><dd id="snapshot">—</dd></div><div><dt>Methodology</dt><dd id="methodology">—</dd></div><div><dt>Travel model</dt><dd id="travel-model">—</dd></div><div><dt>Profiles</dt><dd id="profiles">—</dd></div><div><dt>Snap tolerance</dt><dd id="snap-tolerance">—</dd></div><div><dt>Competition data</dt><dd id="competition">—</dd></div></dl>
+      </details>
+      <details class="panel compact-details"><summary>Data quality <span class="count" id="warning-count">—</span></summary><ul id="warnings" class="warnings"><li>Loading dataset information…</li></ul></details>
+      <details class="panel"><summary>Methodology &amp; assumptions</summary><ul id="assumptions" class="detail-list"></ul></details>
+      <details class="panel"><summary>Data sources</summary><ul id="sources" class="detail-list"></ul></details>
+    </div><div id="assessment-actions" class="sidebar-actions"><button id="run-assessment" type="button" class="primary wide" disabled>Run assessment</button><p id="run-hint" class="small muted" aria-live="polite"></p></div><div id="route-actions" class="sidebar-actions" hidden><button id="run-route" class="primary wide" type="button" disabled>Calculate route</button><p id="route-hint" class="small muted" aria-live="polite"></p></div></aside>
+    <section class="main-panel" aria-label="Map workspace">
+      <div class="map-toolbar"><div><span class="eyebrow">Study area</span><h2>Krakow, Poland</h2></div><div class="map-actions"><span class="map-label">WGS 84 · EPSG:4326</span><button class="secondary" id="map-size" type="button" aria-pressed="false">Expand map</button><button class="secondary" id="fit-area" type="button" disabled>Fit study area</button><button class="secondary" id="fit-results" type="button" disabled>Fit results</button><button class="secondary" id="fit-route" type="button" hidden disabled>Fit route</button></div></div>
+      <div id="map" aria-label="Interactive map of Krakow" tabindex="0"></div>
+      <div class="map-footer"><div class="map-legend"><span><i class="boundary-swatch" aria-hidden="true"></i> Study area</span><span id="assessment-legend">Candidate colours = catchments</span><span id="route-legend" hidden><i class="route-swatch" aria-hidden="true"></i> Route</span></div><span id="coordinates" aria-live="polite">Select a point on the map</span></div>
+      <div id="basemap-notice" class="basemap-notice" role="status" hidden></div>
+      <div id="message" class="message" role="status" hidden></div>
+      <section id="assessment-workspace" class="next-panel" aria-labelledby="assessment-heading">
+        <span class="eyebrow">Analysis workspace</span><h2 id="assessment-heading">Location assessment</h2>
+        <p id="assessment-status" role="status">Add two or more candidates and run an assessment.</p>
+        <div id="assessment-result" hidden>
+          <div class="result-summary"><div><span class="eyebrow">Top-ranked candidate</span><strong id="assessment-best"></strong></div><div><span class="eyebrow">Elapsed time</span><strong id="assessment-elapsed"></strong></div><div><span class="eyebrow">Parameters</span><strong id="result-parameters"></strong></div></div>
+          <div class="results-heading"><h3>Candidate ranking</h3><div class="export-actions"><button id="export-assessment-csv" class="secondary" type="button">CSV</button><button id="export-assessment-geojson" class="secondary" type="button">GeoJSON</button><button id="clear-selection" class="secondary" type="button" disabled>Show all</button></div></div>
+          <p class="small muted">Select a candidate to highlight its catchment. Scores are relative to this candidate set.</p>
+          <div class="ranking-scroll" tabindex="0" role="region" aria-label="Candidate ranking table"><table class="ranking"><thead><tr><th scope="col">Rank</th><th scope="col">Candidate</th><th scope="col">Population</th><th scope="col">Mean time (min)</th><th scope="col">Competitors</th><th scope="col">Snap (m)</th><th scope="col">Score / 100</th></tr></thead><tbody id="ranking-body"></tbody></table></div>
+          <div id="result-selection" class="small muted" aria-live="polite">All candidates shown.</div>
+          <h3 class="comparison-title">Indicator comparison</h3><div id="comparison" class="comparison-grid"></div>
+          <p class="small muted">Catchment polygons are approximate visualisations. Population and competitor counts are calculated from reachable network nodes, not polygon intersections. Dashed connectors show snapping offsets, not routes.</p>
+          <details><summary>Analysis warnings <span id="result-warning-count" class="count"></span></summary><ul class="warnings" id="assessment-warnings"></ul></details>
+          <details><summary>Technical details &amp; response JSON</summary><dl class="facts result-facts"><div><dt>Assessment ID</dt><dd id="assessment-id"></dd></div></dl><pre id="assessment-json" class="response-json"></pre></details>
+        </div>
+      </section>
+      <section id="route-workspace" class="next-panel" hidden aria-labelledby="route-heading">
+        <span class="eyebrow">Analysis workspace</span><h2 id="route-heading">Route planning</h2><p id="route-status" role="status">Select an origin and destination.</p>
+        <div id="route-result" hidden>
+          <div class="result-summary"><div><span class="eyebrow">Distance</span><strong id="route-distance"></strong></div><div><span class="eyebrow">Travel time</span><strong id="route-time"></strong></div><div><span class="eyebrow">Optimisation</span><strong id="route-mode-label"></strong></div></div>
+          <p id="route-snaps" class="small muted"></p><p id="route-elapsed" class="small muted"></p>
+          <div class="button-row export-actions"><button id="export-route-csv" class="secondary" type="button">Export CSV</button><button id="export-route-geojson" class="secondary" type="button">Export GeoJSON</button></div>
+          <p class="small muted">Estimated network travel time. Dashed connectors are snapping offsets, not route segments.</p><details><summary>Route warnings</summary><ul id="route-warnings" class="warnings"></ul></details>
+        </div>
+      </section>
+    </section>
+  </main>
+  <noscript><p class="message error">JavaScript is required for the interactive map.</p></noscript>
+</body>
+</html>
