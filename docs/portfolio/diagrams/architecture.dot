@@ -1,0 +1,22 @@
+digraph G {
+ graph [rankdir=TB,bgcolor="white",pad="0.25",nodesep=.38,ranksep=.46,fontname="DejaVu Sans",labelloc=t,label="GEOROUTE INTELLIGENCE  |  LOCAL MVP",fontsize=19,fontcolor="#19344a"];
+ node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=11,color="#9eb2c0",fillcolor="#f1f5f8",fontcolor="#19344a",margin="0.20,0.12"];
+ edge [fontname="DejaVu Sans",fontsize=9,color="#6b8494",fontcolor="#516d7e",arrowsize=.7];
+ ui [label="Browser · WebGIS\nHTML / CSS / JavaScript / Leaflet",fillcolor="#e3f2f1",color="#529c98"];
+ subgraph cluster_app {label="APP CONTAINER  ·  single process / loopback host binding";fontname="DejaVu Sans";fontsize=11;color="#a6b8c5";style="rounded";
+ api [label="FastAPI · Pydantic\nREST API + static hosting",fillcolor="#dfeef8",color="#7cabc6"];
+ svc [label="Application services\nRouting / Assessment / Metadata"];
+ route [label="Routing engine\nKD-tree · Dijkstra · Isochrones"];
+ market [label="Market analytics\nPopulation · Fitness POI"];
+ score [label="Scoring engine\nMin-max · Weighted sum"];
+ mem [label="Process-local runtime\nDirected graph · indexes · geometry cache",fillcolor="#e3f2f1",color="#529c98"];
+ repo [label="Repositories\nSnapshot-qualified read access"];
+ api -> svc;svc -> route;svc -> market;svc -> score; route -> mem;market -> mem;mem -> repo [label="startup load",dir=back];
+ {rank=same;route;market;score}
+ }
+ db [label="PostgreSQL 17 / PostGIS\nVersioned road, demand and POI data",fillcolor="#e3f2f1",color="#529c98"];
+ etl [label="Offline Python ETL\nOSMnx · GeoPandas · validation"];
+ source [label="Source datasets\nOSM · GUS census · city boundary"];
+ ui -> api [label="same-origin HTTP / GeoJSON",dir=both];repo -> db [label="read-only role",dir=both];source -> etl -> db [label="validated import"];
+ {rank=same; db;etl;source}
+}

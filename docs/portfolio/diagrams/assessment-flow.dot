@@ -1,0 +1,16 @@
+digraph G {
+ graph [rankdir=TB,bgcolor="white",pad=.24,nodesep=.35,ranksep=.34,fontname="DejaVu Sans",labelloc=t,label="LOCATION ASSESSMENT  |  REQUEST FLOW",fontsize=18,fontcolor="#19344a"];
+ node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=11,fillcolor="#f1f5f8",color="#a4b8c5",fontcolor="#19344a",margin=".18,.1"];
+ edge [fontname="DejaVu Sans",fontsize=9,color="#6b8494",fontcolor="#516d7e",arrowsize=.7];
+ req [label="Assessment request\n2–5 candidates · cutoff · direction · weights",fillcolor="#dfeef8"];
+ val [label="Validate all candidates and parameters"];
+ snap [label="Snap to network nodes\nReuse results for identical nodes"];
+ access [label="Bounded Dijkstra\nOriginal graph (outbound) / reverse view (inbound)",fillcolor="#e3f2f1"];
+ pop [label="Reachable population\nWeighted mean travel time"];
+ poi [label="Reachable fitness POI\nOptional scoring criterion"];
+ rank [label="Normalize criteria and weights\nRelative scores · stable ranks"];
+ geom [label="Approximate isochrone geometry\nPartial edges · concave hull · buffer"];
+ out [label="Assessment response\nRanked indicators · GeoJSON · metadata",fillcolor="#dfeef8"];
+ err [label="Reject whole request\nStructured error",fillcolor="#f8eaea",color="#c48e8e"];
+ req -> val -> snap -> access;val -> err [label="invalid",style=dashed];snap -> err [label="unmatched",style=dashed];access -> pop;access -> poi;{rank=same;pop;poi};pop -> rank;poi -> rank;rank -> geom -> out;
+}
