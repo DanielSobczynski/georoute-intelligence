@@ -1,0 +1,38 @@
+# Isolated test ONLY. Invoke through python -m deployment.restore_check.
+services:
+  db:
+    image: "${TD09_DB_IMAGE:?Use restore_check}"
+    pull_policy: never
+    environment:
+      POSTGRES_USER: td09_owner
+      POSTGRES_PASSWORD: "${TD09_ADMIN_PASSWORD:?Use restore_check}"
+      POSTGRES_DB: postgres
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - restore_data:/var/lib/postgresql/data
+  app:
+    image: "${TD09_APP_IMAGE:?Use restore_check}"
+    pull_policy: never
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PORT: '5432'
+      POSTGRES_DB: georoute_restore
+      POSTGRES_USER: georoute_app
+      POSTGRES_PASSWORD: "${TD09_APP_PASSWORD:?Use restore_check}"
+      GEOROUTE_SNAPSHOT_ID: "${TD09_SNAPSHOT:?Use restore_check}"
+    ports:
+      - "127.0.0.1:${TD09_PORT:?Use restore_check}:8000"
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: ['CMD', 'python', '-c', "import json, urllib.request; assert json.load(urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=4))['status'] == 'ready'"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 120s
+volumes:
+  restore_data:

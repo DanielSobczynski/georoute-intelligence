@@ -1,0 +1,10 @@
+# TD-01 and TD-02 — System validation
+
+## Browser workflow
+`webgis_e2e.py` exercises Chromium with real Leaflet, the original PostGIS-backed API and no intercepted requests. Checks include readiness, dataset identity, example markers, invalid weights, default scoring order, rendered catchments, selection, exported GeoJSON/CSV, shortest/fastest routes, state preservation, invalidation and a narrow viewport. Screenshots are evidence, not visual regression comparisons. Manual checks of marker dragging, map clicks, visual quality, mobile ergonomics and actual basemap availability complement automation. The browser test requires external Leaflet assets. Failures are recorded and should be investigated.
+
+## HTTP performance
+Run the sequential loopback benchmark using 5 candidates and a 900-second inbound assessment. It performs 40 directed route requests (20 ordered pairs, two optimization modes) and three complete five-candidate assessments by default. Routes must all complete within 2 seconds and every assessment within 15 seconds. Includes HTTP transport and server serialization, not browser rendering or client-side validation. Reports payload bytes, min/median/P95/max and repeated rank/indicator consistency. A three-sample assessment P95 is descriptive only. Initial cache state is not known automatically. Two additional candidates use coordinates exercised in the WebGIS; they are test locations, not recommendations. A route failure is a benchmark failure, not a silently omitted sample. No concurrency or public-host latency claims.
+
+## Evidence status at preparation
+Prior live HTTP smoke test: 12/12 passed, 4 OpenAPI operations aligned. Shortest 31.559 ms; fastest 31.382 ms; three-candidate assessment 7.923 s and 5.677 s. Prior five-candidate engine-only runs 11.431 s and 9.162 s. New browser and five-candidate HTTP results remain pending until run locally. TD-03 independent observations are not yet available. Record results with environment, commit and dataset snapshot before deployment sign-off.

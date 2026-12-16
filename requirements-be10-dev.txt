@@ -1,3 +1,0 @@
-# BE-10 development-only additions; retain existing application dependencies.
-PyYAML>=6,<7
-jsonschema>=4,<5

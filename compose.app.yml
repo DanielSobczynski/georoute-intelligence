@@ -1,0 +1,34 @@
+# Merge with the existing docker-compose.yml; do not replace the database.
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: georoute-intelligence:local
+    depends_on:
+      db:
+        condition: service_started
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: "${POSTGRES_DB:-georoute}"
+      POSTGRES_USER: georoute_app
+      POSTGRES_PASSWORD: "${GEOROUTE_APP_PASSWORD:?Set GEOROUTE_APP_PASSWORD in local .env}"
+      GEOROUTE_SNAPSHOT_ID: "${GEOROUTE_SNAPSHOT_ID:-}"
+    ports:
+      - "127.0.0.1:8000:8000"
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import json, urllib.request; r = urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=4); assert json.load(r)['status'] == 'ready'"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 120s
+    stop_grace_period: 30s

@@ -1,0 +1,21 @@
+# Allowlist: only application source, static frontend and startup scripts.
+**
+!requirements-runtime.txt
+!backend/
+!backend/app/
+!backend/app/**
+!frontend/
+!frontend/**
+!deployment/
+!deployment/wait_for_db.py
+!deployment/verify_database_access.py
+**/__pycache__/
+**/*.pyc
+**/.env*
+**/.git/
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+frontend/tests/
+frontend/node_modules/

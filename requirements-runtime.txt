@@ -1,0 +1,12 @@
+# Direct runtime dependencies only (Python 3.12, Linux).
+# Candidate pins; validate image and capture transitive freeze in TD-09.
+fastapi==0.128.2
+uvicorn==0.48.0
+pydantic==2.13.5
+networkx==3.6.1
+numpy==2.3.5
+scipy==1.17.0
+shapely==2.1.2
+pyproj==3.7.2
+psycopg[binary]==3.3.10
+python-dotenv==1.2.2
